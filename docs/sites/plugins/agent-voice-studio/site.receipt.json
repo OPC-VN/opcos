@@ -1,0 +1,37 @@
+{
+  "kind": "opcos-repo-site",
+  "slug": "agent-voice-studio",
+  "sha": "c9a5e6c38921cfdd580df80daebdd5faacdbf32a",
+  "changes": [
+    {
+      "path": "index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.googleapis.com"
+    },
+    {
+      "path": "index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.gstatic.com"
+    },
+    {
+      "path": "index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    },
+    {
+      "path": "install/index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.googleapis.com"
+    },
+    {
+      "path": "install/index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.gstatic.com"
+    },
+    {
+      "path": "install/index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    }
+  ]
+}

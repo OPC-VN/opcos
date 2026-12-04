@@ -1,0 +1,82 @@
+{
+  "kind": "opcos-repo-site",
+  "slug": "agent-data-studio",
+  "sha": "6acd4fee9ba0466736f0ee6dea6c0b13621972c8",
+  "changes": [
+    {
+      "path": "about/index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.googleapis.com"
+    },
+    {
+      "path": "about/index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.gstatic.com"
+    },
+    {
+      "path": "about/index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    },
+    {
+      "path": "architecture/index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.googleapis.com"
+    },
+    {
+      "path": "architecture/index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.gstatic.com"
+    },
+    {
+      "path": "architecture/index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    },
+    {
+      "path": "index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.googleapis.com"
+    },
+    {
+      "path": "index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.gstatic.com"
+    },
+    {
+      "path": "index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    },
+    {
+      "path": "install/index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.googleapis.com"
+    },
+    {
+      "path": "install/index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.gstatic.com"
+    },
+    {
+      "path": "install/index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    },
+    {
+      "path": "instruction/index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.googleapis.com"
+    },
+    {
+      "path": "instruction/index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.gstatic.com"
+    },
+    {
+      "path": "instruction/index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    }
+  ]
+}

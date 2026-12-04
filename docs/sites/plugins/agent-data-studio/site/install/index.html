@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cài bằng ứng dụng AI của bạn · Agent Data Studio</title>
+<meta name="description" content="Cài Agent Data Studio trên Windows bằng một yêu cầu dán vào Codex, Claude Code, Claude Desktop hoặc Google Antigravity: agent hỏi trước khi cài, kiểm tra máy, cài, chạy doctor và thử với dữ liệu mẫu.">
+<link rel="canonical" href="https://ducnguyen.vn/agent-data-studio/install/">
+<meta property="og:title" content="Cài bằng ứng dụng AI của bạn · Agent Data Studio">
+<meta property="og:url" content="https://ducnguyen.vn/agent-data-studio/install/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/logo-128.png">
+
+
+
+<link rel="stylesheet" href="../assets/site.css?v=20260929b">
+<style>
+  .install-hero{padding-bottom:30px}.install-hero .lead{max-width:44em}
+  /* hành trình 4 bước ở hero và đường ray nối bốn chặng dùng khối .ig-* chung trong assets/site.css */
+  .path-ig{margin-top:34px}
+  .journey-step.ig-stop{padding-left:74px}
+  .journey-step.ig-stop:first-child{--stop-top:0px}
+  @media(max-width:620px){.journey-step.ig-stop{padding-left:0}}
+  .step-check{display:flex;gap:8px;align-items:flex-start}
+  .step-check .ig-ico{width:17px;height:17px;color:var(--ok);margin-top:2px;stroke-width:2.2}
+  .setup-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,.6fr);gap:30px;align-items:start;min-width:0}
+  .setup-grid>div,.journey-step,.code-card,.code-scroll{min-width:0;max-width:100%}
+  .setup-rail{position:sticky;top:86px;background:var(--bg-tint);border:1px solid var(--border);border-radius:18px;padding:22px}
+  .setup-rail h2{font-size:1rem}.setup-rail a{display:block;color:var(--muted);font-size:13px;padding:12px 0;border-bottom:1px solid var(--border)}
+  .setup-rail a:last-child{border:0}.setup-rail a:hover{color:var(--accent)}
+  .journey-step{border-top:1px solid var(--border);padding:28px 0 38px;scroll-margin-top:90px}
+  .journey-step:first-child{border:0;padding-top:0}.step-kicker{font:700 12px var(--mono);color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+  .journey-step h2{font-size:clamp(1.4rem,2.8vw,1.9rem);margin-top:10px;text-wrap:balance}
+  .journey-step>p{max-width:62ch;color:var(--muted);margin-top:12px;line-height:1.7}
+  .step-check{background:var(--ok-weak);border-left:3px solid var(--ok);padding:13px 16px;border-radius:8px;margin-top:18px;font-size:14px}
+  .step-check b{color:var(--ok)}.mini-list{margin:18px 0 0;padding-left:22px;color:var(--muted);line-height:1.8;font-size:14px}
+  .station-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px;min-width:0}
+  .station-map>div{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:15px}
+  .station-map b{display:block;font:700 13px var(--mono);color:var(--text)}.station-map span{display:block;color:var(--muted);font-size:13px;margin-top:5px}
+  .mode-note{font-size:13px;color:var(--muted);margin-top:14px}.plain-link{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  @media(max-width:800px){.setup-grid{grid-template-columns:1fr}.setup-rail{display:none}}
+  @media(max-width:520px){.station-map{grid-template-columns:minmax(0,1fr)}.journey-step{padding-bottom:30px}}
+</style>
+</head>
+<body>
+<canvas id="netbg" aria-hidden="true"></canvas>
+<!-- icon vẽ tay cho infographic (.ig-*): dùng bằng <svg class="ig-ico"><use href="#i-..."/></svg> -->
+<svg class="ig-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M9 10h6M9 14h6M9 18h3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.3 2.9 7.8 7 9.5 4.1-1.7 7-5.2 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+<header class="site" id="siteHeader">
+  <div class="wrap nav">
+    <a class="brand" href="../"><img src="../assets/logo-128.png" alt="">Agent Data Studio</a>
+    <nav class="nav-links" aria-label="Điều hướng chính">
+      <a href="../">Trang chủ</a>
+      <a href="../about/">Giới thiệu</a>
+      <a href="../instruction/">Hướng dẫn</a>
+      <a href="../architecture/">Thiết kế</a>
+      <a href="./" class="active" aria-current="page">Cài đặt</a>
+    </nav>
+    <a class="btn btn-ghost btn-sm gh" href="https://github.com/OPC-VN/agent-data-studio" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 2.5-.34c.85 0 1.71.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+      <span>GitHub</span>
+    </a>
+  </div>
+</header>
+
+<nav class="quicknav" aria-label="Điều hướng nhanh">
+  <a href="#cai-dat"><span class="qdot"></span><span class="qlabel">Dán yêu cầu</span></a>
+  <a href="#chuan-bi"><span class="qdot"></span><span class="qlabel">Chuẩn bị</span></a>
+  <a href="#kiem-tra"><span class="qdot"></span><span class="qlabel">Kiểm tra</span></a>
+  <a href="#viec-dau-tien"><span class="qdot"></span><span class="qlabel">Việc đầu tiên</span></a>
+  <a href="#cai-tay"><span class="qdot"></span><span class="qlabel">Cài tay</span></a>
+  <a href="#su-co"><span class="qdot"></span><span class="qlabel">Sự cố</span></a>
+</nav>
+
+<main id="main">
+<section class="page-hero install-hero">
+  <div class="wrap">
+    <p class="crumb"><a href="../">Trang chủ</a> / Cài đặt</p>
+    <span class="eyebrow"><span class="dot"></span>Cài bằng ứng dụng AI bạn đang dùng</span>
+    <h1>Dán một yêu cầu.<br><span style="color:var(--accent)">Agent cài giúp bạn.</span></h1>
+    <p class="lead">Codex, Claude Code, Claude Desktop hay Google Antigravity đều dùng chung một yêu cầu. Agent đọc hướng dẫn cài ngay trong repo, <b>hỏi bạn trước</b> khi cài thêm phần mềm, rồi cài, kiểm tra và báo lại từng bước. Dữ liệu của bạn nằm trong <code class="inline">workspace/</code> của repo.</p>
+    <!-- Infographic: bốn bước cài, mỗi bước là link tới chặng chi tiết bên dưới (cùng số, cùng màu với đường ray) -->
+    <ol class="ig ig-track ig-h path-ig reveal" aria-label="Bốn bước cài đặt">
+      <li class="ig-step c-acc" style="--i:0"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-clip"/></svg><span class="ig-num">1</span></span>
+        <div class="ig-body"><a class="ig-link" href="#cai-dat">Dán yêu cầu</a><p>Một yêu cầu cho Codex, Claude Code, Claude Desktop hoặc Antigravity.</p></div></li>
+      <li class="ig-step c-ok" style="--i:1"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-shield"/></svg><span class="ig-num">2</span></span>
+        <div class="ig-body"><a class="ig-link" href="#chuan-bi">Đồng ý phần cần cài</a><p>Agent trình kế hoạch; phần mềm cài thêm chỉ khi bạn đồng ý.</p>
+          <p class="ig-gate"><svg class="ig-ico" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Cổng:</b> bạn đồng ý</span></p></div></li>
+      <li class="ig-step c-acc" style="--i:2"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-refresh"/></svg><span class="ig-num">3</span></span>
+        <div class="ig-body"><a class="ig-link" href="#kiem-tra">Khởi động lại</a><p>Mở lại ứng dụng AI trong chính repo để phiên mới thấy công cụ.</p>
+          <p class="ig-gate"><svg class="ig-ico" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Cổng:</b> doctor không còn dòng FAIL</span></p></div></li>
+      <li class="ig-step c-teal" style="--i:3"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-table"/></svg><span class="ig-num">4</span></span>
+        <div class="ig-body"><a class="ig-link" href="#viec-dau-tien">Làm việc đầu tiên</a><p>Thử với dữ liệu mẫu, rồi nối Power BI.</p>
+          <p class="ig-gate"><svg class="ig-ico" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Đúng khi:</b> 182 đơn, 20.350.000 VND</span></p></div></li>
+    </ol>
+  </div>
+</section>
+<div class="wrap setup-grid">
+  <div>
+    <section class="journey-step ig-stop c-acc is-first" id="cai-dat">
+      <span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-clip"/></svg><span class="ig-num">1</span></span>
+      <span class="step-kicker">Bước 01 / Dán yêu cầu</span>
+      <h2>Dán yêu cầu này vào ứng dụng AI của bạn</h2>
+      <p>Mở ứng dụng AI trên máy Windows, bấm <b>Sao chép</b> rồi dán nguyên văn. Agent đọc <a class="plain-link" href="https://github.com/OPC-VN/agent-data-studio/blob/main/INSTALL.md">hướng dẫn cài dành cho agent</a> và tự nhận ra mình là ứng dụng nào để đăng ký cho đúng.</p>
+      <div class="code-card prompt-card" data-i18n="vi">
+        <div class="code-top"><span class="fn">Yêu cầu cài đặt · dùng cho mọi ứng dụng AI</span><button class="copy-btn" type="button" aria-label="Sao chép yêu cầu cài đặt"><span class="lbl">Sao chép</span></button></div>
+        <div class="code-scroll"><pre id="prompt-vi"><code>Hãy cài Agent Data Studio lên máy Windows này cho chính ứng dụng AI bạn đang chạy
+(Codex, Claude Code, Claude Desktop hoặc Google Antigravity).
+
+Nguồn duy nhất: https://github.com/OPC-VN/agent-data-studio
+Đọc trước hướng dẫn dành cho agent tại
+https://raw.githubusercontent.com/OPC-VN/agent-data-studio/main/INSTALL.md
+(không mở được link thì clone repo rồi đọc file INSTALL.md trong đó),
+rồi làm đúng và đủ các bước trong đó: kiểm tra máy đã có gì (Git, Python, PowerShell),
+hỏi tôi trước khi cài thêm phần mềm hoặc cần quyền admin, clone repo về thư mục an toàn
+(không OneDrive/Desktop), chạy install.ps1 cho đúng host đang dùng, chạy doctor.ps1,
+hướng dẫn tôi khởi động lại ứng dụng, rồi kiểm tra bằng bài mẫu samples/sales-demo.csv.
+
+Quy tắc: chỉ chạy script/lệnh có trong repo trên hoặc trong INSTALL.md; không đổi chính sách
+hệ thống; không đọc hay ghi mật khẩu/khóa; gặp lỗi thì dừng và giải thích bằng lời thường.
+Kết thúc bằng bản tóm tắt: đường dẫn repo, host đã đăng ký, kết quả doctor từng dòng,
+phần mềm đã cài thêm, và việc tôi cần làm tiếp.</code></pre></div>
+      </div>
+      <div class="code-card prompt-card" data-i18n="en">
+        <div class="code-top"><span class="fn">Install prompt · works in any AI app</span><button class="copy-btn" type="button"><span class="lbl">Sao chép</span></button></div>
+        <div class="code-scroll"><pre id="prompt-en"><code>Install Agent Data Studio on this Windows machine for the AI app you are running in
+(Codex, Claude Code, Claude Desktop or Google Antigravity).
+
+Single source: https://github.com/OPC-VN/agent-data-studio
+First read the agent guide at
+https://raw.githubusercontent.com/OPC-VN/agent-data-studio/main/INSTALL.md
+(if the link cannot be opened, clone the repo and read its INSTALL.md),
+then follow every step in it: check what the machine already has (Git, Python, PowerShell),
+ask me before installing software or anything that needs admin rights, clone the repo to a
+safe folder (not OneDrive/Desktop), run install.ps1 for the host in use, run doctor.ps1,
+tell me how to restart the app, then verify with the sample samples/sales-demo.csv.
+
+Rules: only run scripts/commands from that repo or INSTALL.md; do not change system policy;
+never read or write passwords/keys; on any error stop and explain in plain words.
+Finish with a summary: repo path, registered host, every doctor line, software added,
+and what I need to do next.</code></pre></div>
+      </div>
+      <ol class="mini-list">
+        <li>Kiểm tra máy đã có Git, Python, PowerShell — chỉ đọc, chưa cài gì.</li>
+        <li>Trình kế hoạch ngắn và chờ bạn đồng ý trước khi cài thêm phần mềm.</li>
+        <li>Lấy repo về <code>%USERPROFILE%\agent-data-studio</code>, không đặt trong OneDrive hay Desktop.</li>
+        <li>Chạy trình cài cho đúng ứng dụng bạn dùng, rồi chạy doctor và chép lại từng dòng kết quả.</li>
+        <li>Hướng dẫn bạn khởi động lại ứng dụng và thử với dữ liệu mẫu.</li>
+      </ol>
+      <p class="mode-note">Tab chat của Claude Desktop không chạy được lệnh trên máy. Hãy dán yêu cầu vào Claude Code, Codex hoặc Antigravity và nói thêm “cài cho Claude Desktop”, hoặc <a class="plain-link" href="#cai-tay">tự cài theo mục cuối</a>.</p>
+      <div class="step-check"><svg class="ig-ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Kiểm tra:</b> Agent trả lời bằng một kế hoạch và hỏi bạn trước khi cài thêm bất cứ thứ gì.</span></div>
+    </section>
+
+    <section class="journey-step ig-stop c-ok" id="chuan-bi">
+      <span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-shield"/></svg><span class="ig-num">2</span></span>
+      <span class="step-kicker">Bước 02 / Đồng ý phần cần cài</span>
+      <h2>Agent hỏi trước khi cài thêm phần mềm</h2>
+      <p>Tối thiểu máy cần Git và Python. Power BI Desktop và các thư viện đi kèm chỉ cần khi bạn làm với báo cáo; bài thử đầu tiên chưa cần. Không cần SQL Server hay SSAS server. Bảng dưới là những gì agent có thể đề nghị cài — bạn đồng ý từng mục.</p>
+      <div class="tbl-wrap" style="margin-top:20px"><table class="tbl">
+        <thead><tr><th>Thành phần</th><th>Khi nào cần</th><th>Gói <code>winget</code></th><th>Cần admin?</th></tr></thead>
+        <tbody>
+          <tr><td class="lbl">Git</td><td>Bắt buộc</td><td><code>Git.Git</code></td><td>Không, khi cài cho riêng bạn</td></tr>
+          <tr><td class="lbl">Python 3.11–3.14</td><td>Bắt buộc (khuyến nghị 3.12)</td><td><code>Python.Python.3.12</code></td><td>Không</td></tr>
+          <tr><td class="lbl">Power BI Desktop</td><td>Khi làm với báo cáo đang mở</td><td><code>9NTXR16HNW1T</code> (Store)</td><td>Không</td></tr>
+          <tr><td class="lbl">ADOMD.NET, AMO/TOM</td><td>Khi truy vấn hoặc sửa model</td><td><code>Microsoft.SQLServerManagementStudio.21</code> hoặc <a class="plain-link" href="https://learn.microsoft.com/analysis-services/client-libraries">bộ MSI</a></td><td>Có</td></tr>
+          <tr><td class="lbl">Node.js LTS</td><td>Khi dựng trang báo cáo bằng CLI</td><td><code>OpenJS.NodeJS.LTS</code></td><td>Có</td></tr>
+          <tr><td class="lbl">Azure CLI</td><td>Chỉ khi xuất bản lên Service</td><td><code>Microsoft.AzureCLI</code></td><td>Có</td></tr>
+        </tbody>
+      </table></div>
+      <div class="code-card">
+        <div class="code-top"><span class="fn">Chỉ chạy khi bạn đồng ý · PowerShell</span><button class="copy-btn" type="button" aria-label="Sao chép lệnh cài phần mềm"><span class="lbl">Sao chép</span></button></div>
+        <div class="code-scroll"><pre><code>winget install --id Git.Git -e --scope user
+winget install --id Python.Python.3.12 -e --scope user
+winget install --id 9NTXR16HNW1T --source msstore</code></pre></div>
+      </div>
+      <p class="mode-note">Máy không có <code class="inline">winget</code> (Windows LTSC, Windows Sandbox): tải từ trang chính thức — <a class="plain-link" href="https://git-scm.com/download/win">Git</a>, <a class="plain-link" href="https://www.python.org/downloads/windows/">Python</a> (chọn 3.12 hoặc 3.13, tick “Add python.exe to PATH”), Power BI Desktop từ Microsoft Store hoặc <a class="plain-link" href="https://learn.microsoft.com/power-bi/fundamentals/desktop-get-the-desktop">trang tải của Microsoft</a>. Python 3.14 mới được kiểm bằng bộ test, chưa kiểm kết nối Power BI Desktop thật.</p>
+      <p class="mode-note">Dòng cuối là Power BI Desktop, có thể cài sau. Script của repo chạy bằng <code class="inline">-ExecutionPolicy Bypass</code> cho riêng lệnh đó; agent không đổi chính sách của máy. Nếu tổ chức chặn script, hãy nhờ IT.</p>
+      <div class="station-map" aria-label="Cấu trúc sau khi cài">
+        <div><b>agent-data-studio/</b><span>Mã nguồn, engine, scripts, skills. Cập nhật tại đây.</span></div>
+        <div><b>workspace/</b><span>Projects, knowledge, outputs và state cá nhân. Git bỏ qua toàn bộ.</span></div>
+      </div>
+      <p class="mode-note">Đã có trạm dữ liệu riêng? Nói với agent đường dẫn đó trước khi cài để nó đặt <code class="inline">ADS_DATA</code>. Chế độ mặc định dùng <code class="inline">workspace/</code>.</p>
+      <div class="step-check"><svg class="ig-ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Kiểm tra:</b> Bạn biết agent sẽ cài gì, ở đâu, và đã đồng ý.</span></div>
+    </section>
+
+    <section class="journey-step ig-stop c-acc" id="kiem-tra">
+      <span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-refresh"/></svg><span class="ig-num">3</span></span>
+      <span class="step-kicker">Bước 03 / Khởi động lại</span>
+      <h2>Mở lại ứng dụng AI trong chính repo</h2>
+      <p>Phiên đang dùng để cài chưa thấy công cụ mới — điều đó bình thường. Khởi động lại theo bảng, rồi hỏi trong phiên mới: “Gọi <code class="inline">knowledge_status</code>, rồi đọc <code class="inline">skills/data-discovery/SKILL.md</code> trong repo này.”</p>
+      <div class="tbl-wrap" style="margin-top:20px"><table class="tbl">
+        <thead><tr><th>Ứng dụng</th><th>Agent cài với</th><th>Khởi động lại và xác nhận</th></tr></thead>
+        <tbody>
+          <tr><td class="lbl">Codex</td><td><code>-Hosts codex</code></td><td>Mở lại trong thư mục repo; bản desktop mở repo làm project và tin cậy thư mục.</td></tr>
+          <tr><td class="lbl">Claude Code</td><td><code>-Hosts claude</code></td><td>Mở lại trong thư mục repo; xem <code>/mcp</code> hoặc <code>claude mcp list</code>.</td></tr>
+          <tr><td class="lbl">Claude Desktop</td><td><code>-Hosts claude-desktop</code></td><td>Thoát hẳn từ khay hệ thống rồi mở lại. Chỉ có 16 công cụ MCP, không có skill.</td></tr>
+          <tr><td class="lbl">Antigravity</td><td><code>-Hosts antigravity</code></td><td>Khởi động lại, mở thư mục repo, xem mục MCP.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Agent chép lại từng dòng của <code class="inline">doctor.ps1</code>. Dòng <code class="inline">NOT_CHECKED</code> ở kết nối Power BI không phải lỗi: khi đã mở một báo cáo trong Power BI Desktop, nhờ agent chạy thêm doctor với <code class="inline">-ProbeDesktop</code> để thử <code class="inline">EVALUATE ROW("x",1)</code>.</p>
+      <div class="step-check"><svg class="ig-ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Kiểm tra:</b> Phiên mới thấy công cụ của repo và doctor không còn dòng <code>FAIL</code>. Chưa đạt hai điều này thì xem là chưa cài xong trên ứng dụng đó.</span></div>
+    </section>
+
+    <section class="journey-step ig-stop c-teal is-last" id="viec-dau-tien">
+      <span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-table"/></svg><span class="ig-num">4</span></span>
+      <span class="step-kicker">Bước 04 / Làm việc đầu tiên</span>
+      <h2>Thử với dữ liệu mẫu, rồi nối Power BI</h2>
+      <p>Agent thường đã làm bài mẫu ở cuối lượt cài. Muốn tự thử lại, gửi yêu cầu dưới đây. Kết quả nằm trong <code class="inline">workspace/outputs/</code>, không đưa vào Git; con số đúng là <b>182 đơn, 20.350.000 VND</b>.</p>
+      <div class="code-card">
+        <div class="code-top"><span class="fn">Yêu cầu đầu tiên</span><button class="copy-btn" type="button" aria-label="Sao chép yêu cầu đầu tiên"><span class="lbl">Sao chép</span></button></div>
+        <div class="code-scroll"><pre><code>Trong repo này, đọc skills/data-discovery/SKILL.md
+và samples/sales-demo.csv. Hãy tóm tắt bộ dữ liệu,
+đề xuất 3 câu hỏi kinh doanh, kiểm tra tổng số đơn
+và doanh thu, rồi lưu ghi chú vào workspace/outputs/.</code></pre></div>
+      </div>
+      <p class="mode-note">Với Power BI, mở tệp <code class="inline">.pbix</code> trước rồi hỏi: “Liệt kê các model đang mở và các bảng của model; chưa chỉnh sửa gì.”</p>
+      <div class="step-check"><svg class="ig-ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Hoàn tất:</b> AI tạo được ghi chú mẫu với đúng con số và bạn biết kết quả nằm ở đâu.</span></div>
+    </section>
+
+    <section class="journey-step" id="cai-tay">
+      <span class="step-kicker">Tự cài không cần agent</span>
+      <h2>Ba lệnh trong PowerShell</h2>
+      <p>Cài Git và Python như bảng ở bước 02, mở PowerShell mới rồi chạy. Thay <code class="inline">codex</code> bằng <code class="inline">claude</code>, <code class="inline">claude-desktop</code> hoặc <code class="inline">antigravity</code> theo ứng dụng bạn dùng.</p>
+      <div class="code-card">
+        <div class="code-top"><span class="fn">Cài tay · PowerShell</span><button class="copy-btn" type="button" aria-label="Sao chép lệnh cài tay"><span class="lbl">Sao chép</span></button></div>
+        <div class="code-scroll"><pre><code>git clone https://github.com/OPC-VN/agent-data-studio "$env:USERPROFILE\agent-data-studio"
+cd "$env:USERPROFILE\agent-data-studio"
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Hosts codex</code></pre></div>
+      </div>
+      <p class="mode-note">Muốn kiểm máy trước khi cài: chạy <code class="inline">.\doctor.ps1 -Preflight</code> theo cùng cách sau lệnh <code class="inline">cd</code>. Lệnh in 7 dòng <code class="inline">prereq</code> (PowerShell, ExecutionPolicy, Git, Python, ADOMD.NET, Node, az), chưa cần <code class="inline">.venv</code>, và thoát mã 1 nếu có dòng <code class="inline">FAIL</code>. Cài nhiều ứng dụng một lần: <code class="inline">-Hosts codex,claude</code>; doctor và uninstall thì mỗi lần một ứng dụng.</p>
+      <p class="mode-note">Cài xong, chạy <code class="inline">.\doctor.ps1 -Hosts codex</code> theo cùng cách và khởi động lại ứng dụng như bảng ở bước 03. MCP được gộp vào cấu hình người dùng của ứng dụng, nên mọi thư mục mở trong ứng dụng dùng chung server của checkout này: mỗi máy trỏ một checkout. <a class="plain-link" href="https://github.com/OPC-VN/agent-data-studio/blob/main/hosts/README.md#mcp-được-đăng-ký-ở-cấu-hình-người-dùng">Xem giới hạn</a></p>
+    </section>
+
+    <section class="journey-step" id="su-co">
+      <span class="step-kicker">Khi cần trợ giúp</span>
+      <h2>Bốn chỗ nên kiểm tra trước</h2>
+      <div class="grid-2" style="margin-top:20px">
+        <div class="card"><h3>AI không thấy công cụ</h3><p>Khởi động lại ứng dụng theo bảng ở bước 03 và mở đúng thư mục repo. Vẫn chưa thấy thì nhờ agent chạy lại trình cài cho đúng ứng dụng.</p></div>
+        <div class="card"><h3>Power BI chưa kết nối</h3><p>Kiểm tra báo cáo đang mở trong Power BI Desktop và thư viện ADOMD.NET, rồi chạy <code>.\doctor.ps1 -ProbeDesktop</code>. Việc phân tích CSV mẫu vẫn làm được trước.</p></div>
+        <div class="card"><h3>Script bị chặn</h3><p>Nếu cả lệnh có <code>-ExecutionPolicy Bypass</code> cũng bị chặn, đó là chính sách của tổ chức. Nhờ IT, không tự vượt.</p></div>
+        <div class="card"><h3>Agent muốn làm việc lạ</h3><p>Đổi chính sách máy, đọc mật khẩu, tải script từ nơi khác repo: từ chối và yêu cầu agent quay lại hướng dẫn trong repo.</p></div>
+      </div>
+      <p style="margin-top:18px"><a class="plain-link" href="../instruction/">Hướng dẫn sử dụng</a> · <a class="plain-link" href="../architecture/">Thiết kế hệ thống</a> · <a class="plain-link" href="https://github.com/OPC-VN/agent-data-studio/issues">Gửi lỗi trên GitHub</a></p>
+    </section>
+  </div>
+  <aside class="setup-rail" aria-label="Mục lục cài đặt">
+    <h2>Tiến trình cài đặt</h2>
+    <a href="#cai-dat">01 · Dán yêu cầu vào ứng dụng AI</a>
+    <a href="#chuan-bi">02 · Đồng ý phần cần cài</a>
+    <a href="#kiem-tra">03 · Khởi động lại và kiểm tra</a>
+    <a href="#viec-dau-tien">04 · Thử với dữ liệu mẫu</a>
+    <a href="#cai-tay">Tự cài không cần agent</a>
+    <a href="#su-co">Gỡ vướng</a>
+  </aside>
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="../"><img src="../assets/logo-128.png" alt="" width="26" height="26">Agent Data Studio</a>
+        <p class="foot-tag">Biến ứng dụng AI bạn đang dùng thành Data Agent cho dữ liệu và Power BI: có quy trình, có cổng kiểm, dữ liệu thô ở lại máy bạn.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <b>Sản phẩm</b>
+          <a href="../">Trang chủ</a>
+          <a href="../about/">Giới thiệu</a>
+          <a href="../instruction/">Hướng dẫn</a>
+          <a href="../architecture/">Thiết kế</a>
+          <a href="../install/">Cài đặt</a>
+        </div>
+        <div class="foot-col">
+          <b>Tài nguyên</b>
+          <a href="https://github.com/OPC-VN/agent-data-studio" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/OPC-VN/agent-data-studio/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="https://github.com/OPC-VN/agent-data-studio/blob/main/docs/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+          <a href="https://github.com/OPC-VN/agent-data-studio/blob/main/docs/UAT-REPORT.md" target="_blank" rel="noopener">UAT lưu trữ</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Nguyễn Quang Đức · MIT</span>
+      <span class="lic">MIT License · giữ credit tác giả</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js?v=20260929b"></script>
+</body>
+</html>

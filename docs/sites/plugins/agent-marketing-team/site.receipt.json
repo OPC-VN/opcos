@@ -1,0 +1,37 @@
+{
+  "kind": "opcos-repo-site",
+  "slug": "agent-marketing-team",
+  "sha": "8d5fdd34bcdbc509f146870382de22b8ab08f558",
+  "changes": [
+    {
+      "path": "index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.googleapis.com"
+    },
+    {
+      "path": "index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.gstatic.com"
+    },
+    {
+      "path": "index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    },
+    {
+      "path": "install/index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.googleapis.com"
+    },
+    {
+      "path": "install/index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.gstatic.com"
+    },
+    {
+      "path": "install/index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    }
+  ]
+}

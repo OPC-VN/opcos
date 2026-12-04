@@ -1,0 +1,12 @@
+{
+  "kind": "opcos-repo-site",
+  "slug": "agent-slide-studio",
+  "sha": "a3d6551e9dae3eba7c1f642d2af137bb85ac51e2",
+  "changes": [
+    {
+      "path": "assets/ds/site.css",
+      "kind": "external-removed",
+      "detail": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    }
+  ]
+}

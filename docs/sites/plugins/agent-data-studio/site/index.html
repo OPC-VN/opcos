@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Data Studio · Bắt đầu với AI và Power BI</title>
+<meta name="description" content="Agent Data Studio giúp người mới cài AI Agent trong một repo, thử với dữ liệu mẫu và làm việc với Power BI theo từng bước rõ ràng.">
+<meta name="theme-color" content="#2f6df6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f13" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Agent Data Studio · AI Agent và Power BI">
+<meta property="og:description" content="Cài trong repo, thử với dữ liệu mẫu, rồi làm việc với Power BI theo từng bước.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ducnguyen.vn/agent-data-studio/">
+<link rel="canonical" href="https://ducnguyen.vn/agent-data-studio/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/logo-128.png">
+
+
+
+<link rel="stylesheet" href="assets/site.css?v=20260929b">
+<style>
+  /* Chỉ các khối riêng của trang chủ. Token, header, nút, footer, reveal, layers, sw, final,
+     hội thoại mẫu… dùng chung từ assets/site.css. */
+  section{padding:72px 0}
+  .sec-head{margin-bottom:40px}
+  .sec-head h2{font-size:clamp(1.7rem,3.6vw,2.4rem);margin-top:14px}
+  .sec-head p{margin-top:14px;font-size:1.05rem}
+
+  .hero{position:relative;padding:72px 0 40px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(120% 90% at 82% -10%, var(--accent-glow), transparent 55%),
+      radial-gradient(90% 70% at 8% 0%, color-mix(in srgb,var(--gold) 10%,transparent), transparent 50%)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:34px}.preview{max-width:560px}}
+  .hero-badge{display:inline-flex;align-items:center;gap:9px;padding:6px 12px 6px 8px;border-radius:999px;
+    background:var(--surface-2);border:1px solid var(--border);font-size:13px;font-weight:600;color:var(--muted);margin-bottom:22px}
+  .hero-badge b{color:var(--text)}
+  .hero-badge .tick{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--ok-weak);
+    color:var(--ok);align-items:center;justify-content:center}
+  .hero-badge .tick svg{width:12px;height:12px}
+  .hero h1{font-size:clamp(2.1rem,5.2vw,3.4rem);font-weight:800;line-height:1.1}
+  .hero h1 .hl{color:var(--accent)}
+  .hero .lead{margin-top:20px;font-size:clamp(1.02rem,2.2vw,1.2rem);color:var(--muted);max-width:36ch;line-height:1.55}
+  .hero .tech-badges{margin-top:30px}
+
+  .preview{position:relative;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);
+    box-shadow:var(--shadow-lg);overflow:hidden}
+  .preview::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+  @media (prefers-color-scheme:dark){.preview::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}}
+  .pv-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+  .pv-live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--muted)}
+  .pv-live .rec{width:9px;height:9px;border-radius:50%;background:var(--ok)}
+  .pv-src{margin-left:auto;font-size:11.5px;font-family:var(--mono);color:var(--faint)}
+  .pv-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:12px}
+  .pv-body .say{line-height:1.5}
+
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  .feat{grid-column:span 2;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:24px;box-shadow:var(--shadow-sm);transition:transform .2s ease, box-shadow .2s ease, border-color .2s}
+  .feat:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--border-strong)}
+  .feat.wide{grid-column:span 3}
+  .feat .ficon{margin-bottom:16px}
+  .feat h3{font-size:1.12rem;font-weight:700}
+  .feat p{margin-top:9px;color:var(--muted);font-size:14.5px;line-height:1.55}
+  .feat .kbd{margin-top:12px;font-size:12px}
+  /* nhãn chặng của vòng Đọc → Hỏi → Xây → Trình bày, ghim góc phải thẻ */
+  .feat{position:relative}
+  .feat .ig-tag{position:absolute;top:24px;right:22px;margin:0}
+  .feat.full .ig-tag{position:static;margin:0 0 12px}
+  .feat.full{grid-column:span 6;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;
+    background:linear-gradient(180deg,var(--ok-weak),transparent 70%),var(--surface);
+    border-color:color-mix(in srgb,var(--ok) 30%,var(--border))}
+  .feat.full .ficon{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+  .feat.full h3{font-size:1.3rem}
+  .privacy-tags{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+  .ptag{font-size:13px;font-weight:600;padding:8px 12px;border-radius:9px;background:var(--surface);
+    border:1px solid var(--border);color:var(--muted);display:inline-flex;gap:8px;align-items:center}
+  .ptag svg{width:15px;height:15px;color:var(--ok);flex:none}
+  .ptag.out svg{color:var(--warn)}
+  @media (max-width:900px){
+    .bento{grid-template-columns:repeat(2,1fr)}
+    .feat,.feat.wide{grid-column:span 1}
+    .feat.full{grid-column:span 2;grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .bento{grid-template-columns:1fr}
+    .feat,.feat.wide,.feat.full{grid-column:span 1}
+  }
+
+  /* infographic "4 tầng" và "9 khâu" dùng khối .ig-* chung trong assets/site.css */
+
+  .install{background:var(--bg-tint);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .install-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .install-copy h2{font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:800}
+  .install-copy p{margin-top:14px;color:var(--muted);line-height:1.6}
+  .req{margin-top:22px;display:flex;flex-direction:column;gap:11px}
+  .req ul{margin:0;padding:0}
+  .req li{display:flex;gap:11px;align-items:flex-start;list-style:none;font-size:14.5px}
+  .req .ic{flex:none;width:22px;height:22px;border-radius:6px;background:var(--accent-weak);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .req b{color:var(--text)}
+  @media (max-width:840px){.install-grid{grid-template-columns:1fr;gap:30px}}
+
+  .legal{display:flex;gap:14px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--border);
+    border-left:3px solid var(--warn);border-radius:var(--radius-sm);padding:18px 20px}
+  .legal svg{flex:none;width:20px;height:20px;color:var(--warn);margin-top:2px}
+  .legal p{font-size:14px;color:var(--muted);line-height:1.6}
+  .legal b{color:var(--text)}
+</style>
+</head>
+<body>
+<canvas id="netbg" aria-hidden="true"></canvas>
+<!-- icon vẽ tay cho infographic (.ig-*): dùng bằng <svg class="ig-ico"><use href="#i-..."/></svg> -->
+<svg class="ig-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.1-4A8 8 0 1 1 20 11.5Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="3" width="4" height="17" rx="1"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M9 7h7M9 11h5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.3 2.9 7.8 7 9.5 4.1-1.7 7-5.2 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4Z"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3.5-3.5"/><path d="M20 16H6l3.5 3.5"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v4M15 3v4"/><path d="M6 7h12v3a6 6 0 0 1-12 0Z"/><path d="M12 16v5"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V18l-4 2v-7.5Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m6.5 6.5 3.4 3.4M17.5 6.5l-3.4 3.4M6.5 17.5l3.4-3.4M17.5 17.5l-3.4-3.4"/></symbol>
+  <symbol id="i-sigma" viewBox="0 0 24 24"><path d="M17 5H7l5.5 7L7 19h10"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-4M12 16V8M17 16V5"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="i-build" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M13 3v5h5"/><path d="M18 8v2.5"/><path d="m19.6 13.4-6.1 6.1L11 20l.5-2.5 6.1-6.1a1.4 1.4 0 0 1 2 2Z"/></symbol>
+  <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M5 3.5 18.5 10l-5.7 1.6L10 17Z"/><path d="m12.8 11.6 5 6.4"/></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4.5L17 13H5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M9 10h6M9 14h6M9 18h3"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 10v10"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-hammer" viewBox="0 0 24 24"><path d="m13 7 4 4"/><path d="M12 8 4 16a2.1 2.1 0 0 0 3 3l8-8"/><path d="m11 5 3-3 6 6-3 3"/></symbol>
+  <symbol id="i-present" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/><path d="m7 12 3-3 2.5 2L17 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></symbol>
+</svg>
+
+
+<!-- ======= HEADER (khuôn chung mọi trang — tests/test_site_nav.py canh lệch) ======= -->
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+<header class="site" id="siteHeader">
+  <div class="wrap nav">
+    <a class="brand" href="./"><img src="assets/logo-128.png" alt="">Agent Data Studio</a>
+    <nav class="nav-links" aria-label="Điều hướng chính">
+      <a href="./" class="active" aria-current="page">Trang chủ</a>
+      <a href="about/">Giới thiệu</a>
+      <a href="instruction/">Hướng dẫn</a>
+      <a href="architecture/">Thiết kế</a>
+      <a href="install/">Cài đặt</a>
+    </nav>
+    <a class="btn btn-ghost btn-sm gh" href="https://github.com/OPC-VN/agent-data-studio" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 2.5-.34c.85 0 1.71.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+      <span>GitHub</span>
+    </a>
+  </div>
+</header>
+
+<nav class="quicknav" aria-label="Điều hướng nhanh trong trang">
+  <a href="#tinh-nang"><span class="qdot"></span><span class="qlabel">Tính năng</span></a>
+  <a href="#cach-hoat-dong"><span class="qdot"></span><span class="qlabel">Cách hoạt động</span></a>
+  <a href="#manh-yeu"><span class="qdot"></span><span class="qlabel">Mạnh & giới hạn</span></a>
+  <a href="#cau-truc"><span class="qdot"></span><span class="qlabel">Cấu trúc repo</span></a>
+  <a href="#cai-dat"><span class="qdot"></span><span class="qlabel">Cài đặt</span></a>
+</nav>
+
+<main id="main">
+
+<!-- ======= HERO ======= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="hero-badge">
+        <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+        <span data-i18n="vi">Mã nguồn mở &nbsp;·&nbsp; <b>Truy vấn DAX qua policy của repo</b></span><span data-i18n="en">Open source &nbsp;·&nbsp; <b>DAX queries checked by repo policy</b></span>
+      </span>
+      <h1><span data-i18n="vi">Bắt đầu với AI và dữ liệu.<br><span class="hl">Đi từng bước tới Power BI.</span></span><span data-i18n="en">Start with AI and data.<br><span class="hl">Take clear steps to Power BI.</span></span></h1>
+      <p class="lead"><span data-i18n="vi">Một repo chứa engine, kỹ năng và hướng dẫn. Cài bằng ứng dụng AI bạn đang dùng, thử ngay với dữ liệu mẫu, rồi nối báo cáo Power BI khi bạn sẵn sàng. Công việc cá nhân ở <b>workspace/</b> và được Git bỏ qua.</span><span data-i18n="en">One repo contains the engine, skills, and guide. Install with the AI app you already use, try the sample data, then connect Power BI when ready. Your work stays in the Git-ignored <b>workspace/</b>.</span></p>
+      <p style="margin-top:14px;font-size:14px;color:var(--muted)"><span data-i18n="vi">Mã nguồn mở · Cài đặt và Power BI Desktop trên Windows.</span><span data-i18n="en">Open source · Windows setup and Power BI Desktop.</span></p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="install/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span data-i18n="vi">Bắt đầu theo 4 bước</span><span data-i18n="en">Start in 4 steps</span>
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/OPC-VN/agent-data-studio" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 2.5-.34c.85 0 1.71.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+          <span data-i18n="vi">Xem trên GitHub</span><span data-i18n="en">View on GitHub</span>
+        </a>
+      </div>
+      <div class="tech-badges">
+        <span class="tb"><span class="g"></span>MCP · stdio</span>
+        <span class="tb gold"><span class="g"></span>DAX · TOM · PBIR</span>
+        <span class="tb"><span class="g"></span>Claude Code · Claude Desktop · Codex · Antigravity</span>
+        <span class="tb local"><span class="g"></span><span data-i18n="vi">Chạy local · Windows</span><span data-i18n="en">Runs local · Windows</span></span>
+      </div>
+    </div>
+
+    <!-- preview: hội thoại agent thật -->
+    <div class="preview reveal" aria-hidden="true">
+      <div class="pv-top">
+        <span class="pv-live"><span class="rec"></span>Agent đang kết nối Power BI Desktop</span>
+        <span class="pv-src">localhost:56600</span>
+      </div>
+      <div class="pv-body">
+        <div class="line">
+          <span class="who you">BẠN</span>
+          <p class="say">Số khách hàng theo phân khúc năm nay?</p>
+        </div>
+        <div class="line">
+          <span class="who ag">AGENT</span>
+          <div class="say">
+            <span class="tool">execute_dax_local · SUMMARIZECOLUMNS</span>
+            <table class="mini-tbl">
+              <tr><th>Phân khúc KH</th><th>Số KH</th></tr>
+              <tr><td>KHCN</td><td class="n">3.438</td></tr>
+              <tr><td>KHDN</td><td class="n">538</td></tr>
+              <tr><td>KHCN VIP</td><td class="n">225</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="line">
+          <span class="who you">BẠN</span>
+          <p class="say">Kéo nguyên bảng khách hàng ra xem.</p>
+        </div>
+        <div class="line">
+          <span class="who pol">🛡️ POLICY</span>
+          <p class="say"><span class="blocked">Đã chặn EVALUATE 'Khách hàng'</span> — dữ liệu thô ở lại trong engine. Agent được hướng dẫn viết lại bằng SUMMARIZECOLUMNS / measure.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= TÍNH NĂNG ======= -->
+<section id="tinh-nang">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><span class="dot"></span><span data-i18n="vi">Tính năng</span><span data-i18n="en">Features</span></span>
+      <h2><span data-i18n="vi">Đọc, hỏi, xây và trình bày — trọn vòng Power BI</span><span data-i18n="en">Read, ask, build and present — the full Power BI loop</span></h2>
+      <p>Không chỉ "chat với data": agent khám phá model, viết measure, dựng trang báo cáo chuẩn design system, và tự chưng cất tri thức cho dự án sau.</p>
+    </div>
+    <ol class="ig-loop reveal" aria-label="Vòng làm việc: đọc, hỏi, xây, trình bày, rồi giữ tri thức cho vòng sau">
+      <li><span class="ig-tag c-teal"><svg class="ig-ico" aria-hidden="true"><use href="#i-search"/></svg>Đọc</span></li>
+      <li><span class="ig-tag c-acc"><svg class="ig-ico" aria-hidden="true"><use href="#i-chat"/></svg>Hỏi</span></li>
+      <li><span class="ig-tag c-gold"><svg class="ig-ico" aria-hidden="true"><use href="#i-hammer"/></svg>Xây</span></li>
+      <li><span class="ig-tag c-ok"><svg class="ig-ico" aria-hidden="true"><use href="#i-present"/></svg>Trình bày</span></li>
+      <li><span class="ig-back"><svg class="ig-ico" aria-hidden="true"><use href="#i-loop"/></svg>tri thức giữ lại cho vòng sau</span></li>
+    </ol>
+    <div class="bento">
+      <div class="feat reveal">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <span class="ig-tag c-teal"><svg class="ig-ico" aria-hidden="true"><use href="#i-search"/></svg>Đọc</span><h3>Khám phá model tức thì</h3>
+        <p>Báo cáo nào đang mở, bảng nào, cột kiểu gì, measure công thức ra sao — agent tự trả lời, không cần thuộc DMV.</p>
+        <span class="kbd">list_tables · describe_table</span>
+      </div>
+      <div class="feat reveal">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg></div>
+        <span class="ig-tag c-acc"><svg class="ig-ico" aria-hidden="true"><use href="#i-chat"/></svg>Hỏi</span><h3>DAX lên Desktop &amp; Cloud</h3>
+        <p>Chạy truy vấn thẳng vào file .pbix đang mở (ADOMD) hoặc dataset đã publish trên Service (REST, token cache). Service cần cấu hình xác thực riêng và chưa được nghiệm thu ở bản này.</p>
+        <span class="kbd">execute_dax_local · _service</span>
+      </div>
+      <div class="feat reveal">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+        <span class="ig-tag c-gold"><svg class="ig-ico" aria-hidden="true"><use href="#i-hammer"/></svg>Xây</span><h3>Ghi thẳng vào model</h3>
+        <p>Tạo/sửa measure, nối relationship qua TOM ngay trên model đang mở — Desktop thấy ngay, không cần Tabular Editor.</p>
+        <span class="kbd">add_measure · add_relationship</span>
+      </div>
+      <div class="feat wide reveal">
+        <div class="ficon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <span class="ig-tag c-ok"><svg class="ig-ico" aria-hidden="true"><use href="#i-present"/></svg>Trình bày</span><h3>Thiết kế trang báo cáo có kiểm tra</h3>
+        <p>Agent Data Studio giúp lập brief, chọn bố cục và gắn dữ liệu vào trang PBIR. Khi dùng mẫu trong dự án, hãy kiểm tra quyền sử dụng, nhãn, số liệu, tương tác và bản render trong Power BI Desktop. <a href="architecture/#template-kit" style="color:var(--accent)">Xem quy trình thiết kế</a>.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <span class="ig-tag c-gold"><svg class="ig-ico" aria-hidden="true"><use href="#i-hammer"/></svg>Xây</span><h3>Song kiếm với Microsoft</h3>
+        <p>Chạy cạnh <b>powerbi-modeling-mcp</b> chính chủ: modeling hàng loạt giao Microsoft; query, policy, report layer — phần MS không làm — thuộc về đây.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div>
+        <span class="ig-tag c-mute"><svg class="ig-ico" aria-hidden="true"><use href="#i-loop"/></svg>Vòng sau</span><h3>Tri thức dự án, dùng lại khi cần</h3>
+        <p>Ghi chú và kết quả nằm trong <code class="inline">workspace/knowledge/</code> ở chế độ mặc định. Nếu bạn dùng trạm riêng qua <code class="inline">ADS_DATA</code>, tri thức được lưu tại trạm đó.</p>
+        <span class="kbd">knowledge_status · distill_report_design</span>
+      </div>
+      <div class="feat reveal">
+        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h6"/></svg></div>
+        <span class="ig-tag c-teal"><svg class="ig-ico" aria-hidden="true"><use href="#i-search"/></svg>Đọc</span><h3>Khám phá dữ liệu và ghi lại quyết định</h3>
+        <p>Skill <b>data-discovery</b> giúp AI khảo sát nguồn, hỏi thêm điều chưa rõ và tạo tài liệu cho chỉ số, dữ liệu và trang báo cáo. Bắt đầu với CSV mẫu trước khi làm việc với dữ liệu riêng.</p>
+        <span class="kbd">Research → Key Info → Planning → Build → Monitor</span>
+      </div>
+      <div class="feat full reveal">
+        <div>
+          <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <span class="ig-tag c-acc"><svg class="ig-ico" aria-hidden="true"><use href="#i-chat"/></svg>Hỏi</span><h3>Chặn các truy vấn thô thường gặp</h3>
+          <p>Công cụ truy vấn DAX của repo áp dụng chính sách tại server và ghi nhật ký. Đây là lớp giảm rủi ro; với dữ liệu nhạy cảm, bạn vẫn cần quyền truy cập và RLS phù hợp trên model.</p>
+        </div>
+        <div class="privacy-tags">
+          <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>Chặn dump bảng thô (mặc định BẬT)</span>
+          <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>PII blocklist theo dự án</span>
+          <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>Audit log JSONL từng truy vấn</span>
+          <span class="ptag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>Trần 200 dòng cho kết quả dimension</span>
+          <span class="ptag out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>Không thay thế RLS — guard chống rò rỉ sơ ý</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CÁCH HOẠT ĐỘNG ======= -->
+<section id="cach-hoat-dong" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><span class="dot"></span><span data-i18n="vi">Cách hoạt động</span><span data-i18n="en">How it works</span></span>
+      <h2><span data-i18n="vi">Kiến trúc 4 tầng, quy trình 9 khâu</span><span data-i18n="en">4-layer architecture, 9-step pipeline</span></h2>
+      <p>Agent nói chuyện với Power BI qua MCP; mỗi lớp một trách nhiệm rõ ràng — và một quy trình phân tích chuẩn để dự án nào cũng đi đúng đường.</p>
+    </div>
+
+    <!-- Infographic 1: 4 tầng. Yêu cầu đi xuống qua T4 → T3 → T2 tới Power BI; T1 đi làn riêng. -->
+    <h3 class="ig-title reveal">Bốn tầng: yêu cầu đi xuống, chỉ số tổng hợp đi lên</h3>
+    <div class="ig ig-stack reveal" role="group" aria-label="Kiến trúc 4 tầng: yêu cầu từ ứng dụng AI đi qua tầng 4, 3, 2 tới Power BI; tầng 1 của Microsoft đi làn riêng" style="margin-bottom:64px">
+      <div class="ig-end ig-host">
+        <svg class="ig-ico" aria-hidden="true"><use href="#i-chat"/></svg>
+        <div><b>Bạn hỏi bằng lời thường</b><span>trong Codex, Claude Code, Claude Desktop hoặc Antigravity</span></div>
+      </div>
+      <div class="ig-flow f-down" aria-hidden="true">
+        <svg viewBox="0 0 32 46"><path class="dn" d="M8 3v37M4 35l4 5 4-5"/><path class="up" d="M24 43V6M20 11l4-5 4 5"/></svg>
+        <span class="l-dn">Yêu cầu đi xuống</span><span class="l-up">Chỉ số tổng hợp đi lên</span>
+      </div>
+      <ol class="ig-tiers" aria-label="Ba tầng nằm trong repo">
+        <li class="ig-tier c-gold">
+          <span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-book"/></svg></span>
+          <div class="ig-body"><h4><span class="ig-tcode">T4</span>Workflow &amp; Tri thức</h4>
+            <p>Skill <b>pbi-build</b> điều phối 9 khâu · template kits · distill model/trang · artifact bàn giao mỗi dự án.</p></div>
+        </li>
+        <li class="ig-tier c-ok">
+          <span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-shield"/></svg></span>
+          <div class="ig-body"><h4><span class="ig-tcode">T3</span>Policy cho công cụ truy vấn<span class="ig-badge"><svg class="ig-ico" aria-hidden="true"><use href="#i-shield"/></svg>Cổng kiểm</span></h4>
+            <p>Aggregate-only · PII blocklist · audit log · row cap được áp dụng khi gọi công cụ DAX của repo. Quyền truy cập nguồn vẫn do bạn quản lý.</p></div>
+        </li>
+        <li class="ig-tier c-acc">
+          <span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-tool"/></svg></span>
+          <div class="ig-body"><h4><span class="ig-tcode">T2</span>16 MCP tools (repo này)</h4>
+            <p>Query DAX · schema discovery · TOM write · PBIR template engine · distill. Nối Desktop (ADOMD), Service (REST) và file .pbip.</p></div>
+        </li>
+      </ol>
+      <div class="ig-flow f-up" aria-hidden="true">
+        <svg viewBox="0 0 32 46"><path class="dn" d="M8 3v37M4 35l4 5 4-5"/><path class="up" d="M24 43V6M20 11l4-5 4 5"/></svg>
+        <span class="l-dn">Truy vấn, ghi measure, ghi trang</span><span class="l-up">Dữ liệu thô ở lại engine</span>
+      </div>
+      <div class="ig-end ig-pbi">
+        <svg class="ig-ico" aria-hidden="true"><use href="#i-bars"/></svg>
+        <div><b>Power BI</b><span>Desktop (ADOMD) · Service (REST) · file .pbip</span></div>
+      </div>
+      <div class="ig-side">
+        <div class="ig-tier c-mute">
+          <span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-swap"/></svg></span>
+          <div class="ig-body"><h4><span class="ig-tcode">T1</span>Delegate cho Microsoft</h4>
+            <p>Server <code class="inline">powerbi-modeling-mcp</code> chính chủ lo modeling hàng loạt, transaction, TMDL, DAX validate. Không xây lại thứ Microsoft đã làm tốt.</p>
+            <p class="ig-warn"><svg class="ig-ico" aria-hidden="true"><use href="#i-alert"/></svg><span>Làn riêng, cài tuỳ chọn: truy vấn qua server Microsoft không đi qua policy T3.</span></p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Infographic 2: 9 khâu (skills/pbi-build/references/kpim/pipeline-execution.md), 4 giai đoạn, mỗi khâu một cổng kiểm. -->
+    <h3 class="ig-title reveal">Chín khâu từ dữ liệu tới bàn giao, khâu nào cũng có cổng kiểm</h3>
+    <ol class="ig ig-pipe reveal" aria-label="Quy trình 9 khâu chia 4 giai đoạn">
+      <li class="ig-phase c-teal">
+        <p class="ig-phase-h"><b>Dữ liệu</b><span>khâu 1–2</span></p>
+        <ol class="ig-track ig-h">
+          <li class="ig-step" style="--i:0"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-plug"/></svg><span class="ig-num">1</span></span>
+            <div class="ig-body"><h4>Kết nối dữ liệu</h4><p>Power Query, tham số M, không để mật khẩu trong M.</p>
+              <p class="ig-gate"><svg class="ig-ico" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Cổng:</b> refresh OK, số dòng khớp</span></p></div></li>
+          <li class="ig-step" style="--i:1"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-filter"/></svg><span class="ig-num">2</span></span>
+            <div class="ig-body"><h4>Làm sạch, ép kiểu</h4><p>Bảng staging, kiểu cột khai tường minh.</p>
+              <p class="ig-gate"><svg class="ig-ico" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Cổng:</b> kiểu cột đúng</span></p></div></li>
+        </ol>
+      </li>
+      <li class="ig-phase c-acc">
+        <p class="ig-phase-h"><b>Mô hình &amp; con số</b><span>khâu 3–5</span></p>
+        <ol class="ig-track ig-h">
+          <li class="ig-step" style="--i:2"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-star"/></svg><span class="ig-num">3</span></span>
+            <div class="ig-body"><h4>Mô hình hoá</h4><p>Star schema, bảng ngày phủ đủ, quan hệ rõ.</p>
+              <p class="ig-gate"><svg class="ig-ico" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Cổng:</b> ERD ra hình sao</span></p></div></li>
+          <li class="ig-step" style="--i:3"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-sigma"/></svg><span class="ig-num">4</span></span>
+            <div class="ig-body"><h4>Measure DAX</h4><p>Thử bằng TOM, lưu vào TMDL.</p>
+              <p class="ig-gate"><svg class="ig-ico" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Cổng:</b> khớp số biết trước</span></p></div></li>
+          <li class="ig-step" style="--i:4"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-chart"/></svg><span class="ig-num">5</span></span>
+            <div class="ig-body"><h4>Truy vấn tổng hợp</h4><p>Chỉ số tổng hợp đi qua policy, cột PII bị chặn.</p>
+              <p class="ig-gate"><svg class="ig-ico" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Cổng:</b> audit không chặn bất thường</span></p></div></li>
+        </ol>
+      </li>
+      <li class="ig-phase c-gold">
+        <p class="ig-phase-h"><b>Báo cáo</b><span>khâu 6–8</span></p>
+        <ol class="ig-track ig-h">
+          <li class="ig-step" style="--i:5"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-layout"/></svg><span class="ig-num">6</span></span>
+            <div class="ig-body"><h4>Thiết kế trang</h4><p>Nhân bản trang đã duyệt, viết Design Brief.</p>
+              <p class="ig-gate"><svg class="ig-ico" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Cổng:</b> bạn duyệt Brief</span></p></div></li>
+          <li class="ig-step" style="--i:6"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-build"/></svg><span class="ig-num">7</span></span>
+            <div class="ig-body"><h4>Dựng trang PBIR</h4><p>Clone và gắn lại dữ liệu khi file .pbip đóng.</p>
+              <p class="ig-gate"><svg class="ig-ico" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Cổng:</b> validate sạch, ảnh chụp đã review</span></p></div></li>
+          <li class="ig-step" style="--i:7"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-pointer"/></svg><span class="ig-num">8</span></span>
+            <div class="ig-body"><h4>Nâng cao</h4><p>Tooltip, drill-through, field parameter; bookmark làm tay.</p>
+              <p class="ig-gate"><svg class="ig-ico" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Cổng:</b> demo được trên Desktop</span></p></div></li>
+        </ol>
+      </li>
+      <li class="ig-phase c-ok">
+        <p class="ig-phase-h"><b>Bàn giao</b><span>khâu 9</span></p>
+        <ol class="ig-track ig-h">
+          <li class="ig-step" style="--i:8"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-package"/></svg><span class="ig-num">9</span></span>
+            <div class="ig-body"><h4>Review, bàn giao</h4><p>Publish khi được yêu cầu, lưu tri thức.</p>
+              <p class="ig-gate"><svg class="ig-ico" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Cổng:</b> đủ 4 artifact, /pbi-done</span></p></div></li>
+        </ol>
+      </li>
+    </ol>
+    <div class="ig-notes reveal">
+      <p class="ig-note c-teal"><svg class="ig-ico" aria-hidden="true"><use href="#i-flag"/></svg><span><b>Trước khâu 1:</b> khảo sát nghiệp vụ và lập kế hoạch với skill data-discovery; bạn duyệt phạm vi.</span></p>
+      <p class="ig-note c-acc"><svg class="ig-ico" aria-hidden="true"><use href="#i-undo"/></svg><span><b>Không khớp thì quay lại:</b> số sai về model và measure (khâu 3–4), trang lỗi hiển thị sửa lại ở khâu 7.</span></p>
+      <p class="ig-note c-ok"><svg class="ig-ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Luật chung:</b> không có bằng chứng của cổng kiểm thì khâu đó chưa xong.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ======= MẠNH & GIỚI HẠN ======= -->
+<section id="manh-yeu" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><span class="dot"></span><span data-i18n="vi">Đánh giá thẳng</span><span data-i18n="en">Straight talk</span></span>
+      <h2><span data-i18n="vi">Điểm mạnh — và giới hạn nói thật</span><span data-i18n="en">Strengths — and honest limits</span></h2>
+      <p><a href="https://github.com/OPC-VN/agent-data-studio/blob/main/docs/UAT-REPORT.md" style="color:var(--accent)">Báo cáo UAT lưu trữ</a> ghi lại phép thử của phiên bản trước. Nó không xác nhận trạng thái cài đặt và bốn host của bản hiện tại.</p>
+    </div>
+    <div class="sw-grid">
+      <div class="sw plus reveal">
+        <h3><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M5 13l4 4L19 7"/></svg></span>Điểm mạnh</h3>
+        <ul>
+          <li><b>Công cụ cho trang PBIR</b> — có thể áp dụng bố cục và gắn field khi đầu vào phù hợp; người dùng nghiệm thu bản render trong Power BI Desktop.</li>
+          <li><b>Policy ở server</b> — truy vấn qua công cụ DAX của repo được kiểm tra và ghi nhật ký; vẫn cần quyền truy cập phù hợp ở nguồn dữ liệu.</li>
+          <li><b>Một source cho bốn host</b> — Codex, Claude Code và Antigravity đọc skill qua plugin đã cài; tab chat của Claude Desktop chỉ nhận công cụ MCP. Cần kiểm tra việc nạp skill và MCP trên từng host sau cài đặt.</li>
+          <li><b>Có dữ liệu mẫu để thử</b> — bắt đầu từ CSV đi kèm trước khi kết nối với báo cáo Power BI của bạn.</li>
+          <li><b>Tài liệu dự án cùng trạm</b> — ghi chú, quyết định và kết quả được lưu để bạn và AI tra lại khi cần.</li>
+        </ul>
+      </div>
+      <div class="sw minus reveal">
+        <h3><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></span>Giới hạn (và cách bù)</h3>
+        <ul>
+          <li><b>Chỉ Windows</b> — vì Power BI Desktop chỉ có trên Windows. Phần Service (cloud) về lý thuyết chạy đa nền, nhưng chưa hỗ trợ chính thức.</li>
+          <li><b>Agent không "nhìn thấy" trang render</b> — sau khi dựng trang, người dùng vẫn là người nghiệm thu bằng mắt trong Desktop. Đây là bước bắt buộc trong quy trình.</li>
+          <li><b>Policy là guard, không phải bảo mật cứng</b> — chặn dump sơ ý bằng phân tích DAX best-effort; dữ liệu nhạy cảm thật sự cần RLS trên model + service principal quyền tối thiểu.</li>
+          <li><b>Bookmark không tự động hóa</b> — clone bookmark từng làm vỡ báo cáo thật, nên chủ đích để thao tác tay với hướng dẫn từng bước.</li>
+          <li><b>Ghi trang báo cáo cần file .pbip đóng</b> — ràng buộc của định dạng PBIR; tool tự nhắc trong mọi output.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CẤU TRÚC REPO (4 trụ cột) ======= -->
+<section id="cau-truc" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Cấu trúc repo</span>
+      <h2>Source và nơi làm việc, cùng một chỗ</h2>
+      <p>Người mới chỉ cần mở folder repo trong AI host. Skill và công cụ lấy từ source; kết quả cá nhân được lưu trong <code class="inline">workspace/</code> và Git bỏ qua folder này.</p>
+    </div>
+    <div class="layers reveal">
+      <div class="layer"><span class="lnum">SOURCE</span><div><h3>skills/ · powerbi_agent/ · scripts/</h3><p>Kỹ năng, engine, công cụ cài và kiểm tra. Bốn host cùng dùng source này; Claude Desktop (tab chat) chỉ dùng phần MCP.</p></div></div>
+      <div class="layer"><span class="lnum">HOST</span><div><h3>plugin agent-data-studio</h3><p>Codex, Antigravity và Claude Code đọc skill trong skills/ qua plugin đã cài; Claude Desktop không nạp skill. Xác nhận khả năng nạp trong từng host sau cài.</p></div></div>
+      <div class="layer"><span class="lnum">WORK</span><div><h3>workspace/projects/ · knowledge/ · outputs/</h3><p>Nơi lưu dữ liệu công việc mặc định. Trạm riêng ngoài repo được hỗ trợ qua <code class="inline">ADS_DATA</code>.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CÀI ĐẶT ======= -->
+<section id="cai-dat" class="install">
+  <div class="wrap install-grid">
+    <div class="install-copy reveal">
+      <span class="eyebrow"><span class="dot"></span>Bắt đầu</span>
+      <h2 style="margin-top:14px">Một đường đi rõ ràng cho người mới</h2>
+      <p>Dán một yêu cầu vào Codex, Claude Code, Claude Desktop hoặc Google Antigravity. Agent hỏi bạn trước khi cài thêm phần mềm, rồi cài, kiểm tra và báo lại. Mở lại AI trong repo, rồi thử một yêu cầu với dữ liệu mẫu.</p>
+      <div class="req"><ul>
+        <li><span class="ic"><svg class="ig-ico" aria-hidden="true" style="width:14px;height:14px;stroke-width:2.4"><use href="#i-check"/></svg></span><span><b>Source:</b> engine, scripts và skills đều nằm trong repo.</span></li>
+        <li><span class="ic"><svg class="ig-ico" aria-hidden="true" style="width:14px;height:14px;stroke-width:2.4"><use href="#i-check"/></svg></span><span><b>Trạm mặc định:</b> <code class="inline">workspace/</code> trong repo, bị Git bỏ qua.</span></li>
+        <li><span class="ic"><svg class="ig-ico" aria-hidden="true" style="width:14px;height:14px;stroke-width:2.4"><use href="#i-check"/></svg></span><span><b>Việc đầu tiên:</b> mở <code class="inline">samples/sales-demo.csv</code> cùng AI.</span></li>
+      </ul></div>
+      <p style="margin-top:22px"><a class="btn btn-primary" href="install/">Lấy yêu cầu cài đặt</a> <a class="btn btn-ghost" href="about/">Đọc Giới thiệu</a></p>
+    </div>
+    <div class="reveal" style="align-self:center">
+      <!-- Infographic: hành trình người mới, từ lúc dán yêu cầu tới kết quả đầu tiên kiểm được (install/ + samples/README.md) -->
+      <div class="preview ig ig-journey" style="padding:24px" role="group" aria-label="Năm bước từ lúc dán yêu cầu tới kết quả đầu tiên">
+        <div class="eyebrow"><span class="dot"></span>Từ lúc dán yêu cầu tới kết quả đầu tiên</div>
+        <ol class="ig-track" style="margin-top:22px">
+          <li class="ig-step c-acc" style="--i:0"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-clip"/></svg><span class="ig-num">1</span></span>
+            <div class="ig-body"><h3>Dán một yêu cầu</h3><p>Vào Codex, Claude Code, Claude Desktop hoặc Antigravity.</p></div></li>
+          <li class="ig-step c-ok" style="--i:1"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-shield"/></svg><span class="ig-num">2</span></span>
+            <div class="ig-body"><h3>Agent hỏi trước khi cài</h3><p>Agent trình kế hoạch; phần mềm cài thêm chỉ khi bạn đồng ý.</p>
+              <p class="ig-gate"><svg class="ig-ico" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Cổng:</b> bạn đồng ý</span></p></div></li>
+          <li class="ig-step c-acc" style="--i:2"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-tool"/></svg><span class="ig-num">3</span></span>
+            <div class="ig-body"><h3>Cài, kiểm tra, báo lại</h3><p>Chạy trình cài cho đúng ứng dụng, chạy doctor, chép lại từng dòng.</p>
+              <p class="ig-gate"><svg class="ig-ico" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Cổng:</b> doctor không còn dòng FAIL</span></p></div></li>
+          <li class="ig-step c-acc" style="--i:3"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-folder"/></svg><span class="ig-num">4</span></span>
+            <div class="ig-body"><h3>Mở lại AI trong repo</h3><p>Phiên mới thấy công cụ của repo.</p></div></li>
+          <li class="ig-step c-teal" style="--i:4"><span class="ig-node"><svg class="ig-ico" aria-hidden="true"><use href="#i-table"/></svg><span class="ig-num">5</span></span>
+            <div class="ig-body"><h3>Thử với dữ liệu mẫu</h3><p>Mở <code class="inline">samples/sales-demo.csv</code> cùng AI, chưa cần Power BI.</p>
+              <p class="ig-gate"><svg class="ig-ico" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Đúng khi:</b> ra 182 đơn và 20.350.000 VND</span></p></div></li>
+        </ol>
+        <p class="ig-next"><svg class="ig-ico" aria-hidden="true"><use href="#i-bars"/></svg><span>Khi đã sẵn sàng: nối báo cáo Power BI của bạn và đi tiếp chín khâu.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= LƯU Ý ======= -->
+<section style="padding:44px 0">
+  <div class="wrap reveal">
+    <div class="legal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+      <p><b>An toàn dữ liệu:</b> policy của Agent Data Studio giảm rủi ro khi dùng công cụ truy vấn của repo và ghi nhật ký kiểm tra. Với dữ liệu nhạy cảm, hãy áp dụng RLS, quyền truy cập tối thiểu và khai báo cột cần bảo vệ trong policy của trạm.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FINAL CTA ======= -->
+<section class="final">
+  <div class="wrap reveal">
+    <h2><span data-i18n="vi">Bắt đầu với Agent Data Studio,<br>làm việc cùng AI và Power BI.</span><span data-i18n="en">Start with Agent Data Studio,<br>work with AI and Power BI.</span></h2>
+    <p>Mã nguồn mở, miễn phí, MIT. Từ câu hỏi ad-hoc tới dự án phân tích trọn gói — có quy trình, có policy, có bằng chứng.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="install/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Cài đặt ngay
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/OPC-VN/agent-data-studio" target="_blank" rel="noopener">Star trên GitHub</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======= FOOTER (khuôn chung mọi trang) ======= -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="./"><img src="assets/logo-128.png" alt="" width="26" height="26">Agent Data Studio</a>
+        <p class="foot-tag">Biến ứng dụng AI bạn đang dùng thành Data Agent cho dữ liệu và Power BI: có quy trình, có cổng kiểm, dữ liệu thô ở lại máy bạn.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <b>Sản phẩm</b>
+          <a href="./">Trang chủ</a>
+          <a href="about/">Giới thiệu</a>
+          <a href="instruction/">Hướng dẫn</a>
+          <a href="architecture/">Thiết kế</a>
+          <a href="install/">Cài đặt</a>
+        </div>
+        <div class="foot-col">
+          <b>Tài nguyên</b>
+          <a href="https://github.com/OPC-VN/agent-data-studio" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/OPC-VN/agent-data-studio/blob/main/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="https://github.com/OPC-VN/agent-data-studio/blob/main/docs/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+          <a href="https://github.com/OPC-VN/agent-data-studio/blob/main/docs/UAT-REPORT.md" target="_blank" rel="noopener">UAT lưu trữ</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Nguyễn Quang Đức · MIT</span>
+      <span class="lic">MIT License · giữ credit tác giả</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=20260929b"></script>
+</body>
+</html>

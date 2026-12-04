@@ -1,0 +1,27 @@
+{
+  "kind": "opcos-repo-site",
+  "slug": "agent-writing-studio",
+  "sha": "1613fd869b34723ba6c3b54eefda7a93c6acef5f",
+  "changes": [
+    {
+      "path": "index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.googleapis.com"
+    },
+    {
+      "path": "index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.gstatic.com"
+    },
+    {
+      "path": "index.html",
+      "kind": "external-removed",
+      "detail": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+    },
+    {
+      "path": "index.html",
+      "kind": "font-vietnamese",
+      "detail": "\"Lora\",Georgia,\"Times New Roman\",serif"
+    }
+  ]
+}
