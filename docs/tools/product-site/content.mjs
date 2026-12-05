@@ -208,5 +208,31 @@ export const newsIssues = [
     "issueTitle": "Biotech một người: Cody Tranbarger điều phối 11 lab tìm thuốc",
     "summary": "Một người toàn thời gian phối hợp 11 phòng lab bên ngoài để nghiên cứu bệnh hiếm.",
     "issueKey": "biotech"
+  },
+  {
+    "date": "2026-12-05",
+    "description": "Bạn bán hàng một mình. Trang vẫn chạy, nhưng một bản cập nhật có thể làm hỏng chỗ khách đặt hàng. Nếu có cách thử một bộ máy mới mà vẫn giữ được bài viết cũ thì sao?",
+    "approved": true,
+    "publishedAt": "2026-12-05T18:59:23.708524+07:00",
+    "issueDate": "2026-12-05",
+    "issueTitle": "HyScribe: thử bộ máy mới cho website WordPress cũ",
+    "summary": "Bạn bán hàng một mình. Trang vẫn chạy, nhưng một bản cập nhật có thể làm hỏng chỗ khách đặt hàng. Nếu có cách thử một bộ máy mới mà vẫn giữ được bài viết cũ thì sao? HyScribe được đưa ra thảo luận — Đầu tháng mười hai, nhóm làm HyScribe mang dự án lên Hacker News. Ý tưởng là giữ nội dung WordPress, còn bộ máy hiển thị trang được thay bằng một chương trình viết bằng Rust. Bài và ảnh vẫn ở chỗ cũ — Hãy hình dung bạn có hai tủ. Một tủ chứa bài viết và tài khoản. Tủ kia chứa ảnh. HyScribe đọc từ hai chỗ đó để dựng trang. Vậy nên trước tiên, bạn kiểm tra nội dung trên bản sao thay vì ngồi nhập lại từng bài. Giữ địa chỉ bài viết — Với người kinh doanh một mình, đường dẫn cũ rất quan trọng. Khách có thể đã lưu bài hướng dẫn hoặc bấm từ kết quả tìm kiếm. Hãy mở thử vài đường dẫn cũ và so với trang đang chạy trước khi tính chuyện chuyển. Tiện ích cũ là điểm cần kiểm — Nếu trang sống nhờ tiện ích thanh toán, biểu mẫu hay bộ giao diện riêng, bạn phải kiểm từng thứ. Các tiện ích viết cho bộ máy WordPress cũ không chạy trực tiếp trong HyScribe. Bản đầu chỉ nên thử trên bản sao — Ghi chú bản đầu nói rõ dự án còn sớm, chưa có kiểm toán bảo mật độc lập, và có phần quản trị chưa hoàn thiện. Chính nhóm phát triển đề nghị thử trên bản sao và giữ bản sao lưu. Chạy hai bản để so sánh — Giữ trang thật phục vụ khách. Đưa một bản sao của dữ liệu sang môi trường thử. Làm như vậy, bạn nhìn được hai kết quả mà không phải tắt trang đang bán hàng. Ba việc nên thử trước — Chọn một đường dẫn có người hay vào, một ảnh sản phẩm, rồi một thao tác khách dùng nhiều như gửi biểu mẫu. Nếu bước nào sai, ghi lại để so tiếp. Nếu cả ba ổn, bạn mới có lý do để thử sâu hơn. Nguồn: https://news.ycombinator.com/item?id=50744619 · https://github.com/hyscaler/HyScribe/releases/tag/v0.1.0",
+    "issueKey": "opc-news-2026-12-05",
+    "id": "1zrEIwdjjPo",
+    "kind": "Video",
+    "title": "HyScribe: thử bộ máy mới cho website WordPress cũ"
+  },
+  {
+    "date": "2026-12-05",
+    "description": "Bạn bán hàng một mình. Trang vẫn chạy, nhưng một bản cập nhật có thể làm hỏng chỗ khách đặt hàng. Nếu có cách thử một bộ máy mới mà vẫn giữ được bài viết cũ thì sao?",
+    "approved": true,
+    "publishedAt": "2026-12-05T18:59:23.708524+07:00",
+    "issueDate": "2026-12-05",
+    "issueTitle": "HyScribe: thử bộ máy mới cho website WordPress cũ",
+    "summary": "Bạn bán hàng một mình. Trang vẫn chạy, nhưng một bản cập nhật có thể làm hỏng chỗ khách đặt hàng. Nếu có cách thử một bộ máy mới mà vẫn giữ được bài viết cũ thì sao? HyScribe được đưa ra thảo luận — Đầu tháng mười hai, nhóm làm HyScribe mang dự án lên Hacker News. Ý tưởng là giữ nội dung WordPress, còn bộ máy hiển thị trang được thay bằng một chương trình viết bằng Rust. Bài và ảnh vẫn ở chỗ cũ — Hãy hình dung bạn có hai tủ. Một tủ chứa bài viết và tài khoản. Tủ kia chứa ảnh. HyScribe đọc từ hai chỗ đó để dựng trang. Vậy nên trước tiên, bạn kiểm tra nội dung trên bản sao thay vì ngồi nhập lại từng bài. Giữ địa chỉ bài viết — Với người kinh doanh một mình, đường dẫn cũ rất quan trọng. Khách có thể đã lưu bài hướng dẫn hoặc bấm từ kết quả tìm kiếm. Hãy mở thử vài đường dẫn cũ và so với trang đang chạy trước khi tính chuyện chuyển. Tiện ích cũ là điểm cần kiểm — Nếu trang sống nhờ tiện ích thanh toán, biểu mẫu hay bộ giao diện riêng, bạn phải kiểm từng thứ. Các tiện ích viết cho bộ máy WordPress cũ không chạy trực tiếp trong HyScribe. Bản đầu chỉ nên thử trên bản sao — Ghi chú bản đầu nói rõ dự án còn sớm, chưa có kiểm toán bảo mật độc lập, và có phần quản trị chưa hoàn thiện. Chính nhóm phát triển đề nghị thử trên bản sao và giữ bản sao lưu. Chạy hai bản để so sánh — Giữ trang thật phục vụ khách. Đưa một bản sao của dữ liệu sang môi trường thử. Làm như vậy, bạn nhìn được hai kết quả mà không phải tắt trang đang bán hàng. Ba việc nên thử trước — Chọn một đường dẫn có người hay vào, một ảnh sản phẩm, rồi một thao tác khách dùng nhiều như gửi biểu mẫu. Nếu bước nào sai, ghi lại để so tiếp. Nếu cả ba ổn, bạn mới có lý do để thử sâu hơn. Nguồn: https://news.ycombinator.com/item?id=50744619 · https://github.com/hyscaler/HyScribe/releases/tag/v0.1.0",
+    "issueKey": "opc-news-2026-12-05",
+    "id": "8YvGw1wRSeI",
+    "kind": "Short",
+    "title": "HyScribe: thử bộ máy mới cho website WordPress cũ #Shorts"
   }
 ];
