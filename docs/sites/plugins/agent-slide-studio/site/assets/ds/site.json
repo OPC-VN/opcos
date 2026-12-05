@@ -2,7 +2,7 @@
   "name": "Agent Slide Studio",
   "tagline": "Deck 16:9 tiếng Việt đúng từng chữ, thiết kế bằng ImageGen của agent.",
   "repo": "https://github.com/OPC-VN/agent-slide-studio",
-  "site": "https://ducnguyen.vn/agent-slide-studio/docs/",
+  "site": "https://opc-os.one/sites/plugins/agent-slide-studio/",
   "logo": "assets/logo.svg",
   "license": "MIT",
   "year": 2026,
@@ -12,7 +12,7 @@
       "label": "GitHub"
     },
     {
-      "href": "https://ducnguyen.vn/agent-slide-studio/02-references/gallery/index.html",
+      "href": "https://github.com/OPC-VN/agent-slide-studio/blob/main/02-references/gallery/README.md",
       "label": "Thư viện bố cục"
     },
     {

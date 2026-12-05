@@ -1,8 +1,18 @@
 {
   "kind": "opcos-repo-site",
   "slug": "agent-writing-studio",
-  "sha": "1613fd869b34723ba6c3b54eefda7a93c6acef5f",
+  "sha": "d785992c0fa33861d41cf75d9aa92cfaa83ddbcc",
   "changes": [
+    {
+      "path": "index.html",
+      "kind": "pages-url-rewritten",
+      "detail": "https://opc-vn.github.io/agent-writing-studio/"
+    },
+    {
+      "path": "index.html",
+      "kind": "pages-url-rewritten",
+      "detail": "https://opc-vn.github.io/agent-writing-studio/media/social-preview.png"
+    },
     {
       "path": "index.html",
       "kind": "external-removed",
@@ -22,6 +32,11 @@
       "path": "index.html",
       "kind": "font-vietnamese",
       "detail": "\"Lora\",Georgia,\"Times New Roman\",serif"
+    },
+    {
+      "path": "install/index.html",
+      "kind": "pages-url-rewritten",
+      "detail": "https://opc-vn.github.io/agent-writing-studio/install/"
     }
   ]
 }

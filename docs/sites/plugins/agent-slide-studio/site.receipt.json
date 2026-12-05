@@ -1,7 +1,7 @@
 {
   "kind": "opcos-repo-site",
   "slug": "agent-slide-studio",
-  "sha": "a3d6551e9dae3eba7c1f642d2af137bb85ac51e2",
+  "sha": "b2301b5117acc8a5530181c57fb8c480e4be9b31",
   "changes": [
     {
       "path": "assets/ds/site.css",

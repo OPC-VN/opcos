@@ -83,7 +83,15 @@
   .nav-links a{font-size:14.5px;font-weight:500;color:var(--muted);transition:color .18s}
   .nav-links a:hover{color:var(--text)}
   .nav .gh{margin-left:20px}
-  @media (max-width:880px){.nav-links{display:none}.nav .gh{margin-left:auto}}
+  .menu{display:none;position:relative}
+  .menu summary{list-style:none;cursor:pointer;font-size:14px;font-weight:600;padding:8px 12px;border-radius:9px;
+    border:1px solid var(--border);background:var(--surface-2);color:var(--text)}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu nav{position:absolute;right:0;top:calc(100% + 8px);min-width:200px;display:grid;padding:8px;
+    border-radius:12px;border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow-md)}
+  .menu nav a{padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500;color:var(--text)}
+  .menu nav a:hover{background:var(--surface-2)}
+  @media (max-width:880px){.nav-links{display:none}.nav .gh{margin-left:auto}.menu{display:block}}
   @media (max-width:420px){.brand{font-size:14px}.nav .gh span{display:none}}
 
   /* ---------- buttons ---------- */
@@ -407,8 +415,8 @@
       </svg>
       agent-video-studio
     </a>
-    <nav class="nav-links" aria-label="Điều hướng chính">
-      <a href="https://opc-os.one/sites/plugins/">OpcOS Sites</a>
+    <nav class="nav-links" aria-label="Các mục của trang">
+      <a href="../index.html">OpcOS Sites</a>
       <a href="#nang-luc">Năng lực</a>
       <a href="#template">Template</a>
       <a href="#video-mau">Video mẫu</a>
@@ -416,6 +424,18 @@
       <a href="#lenh">Lệnh</a>
       <a href="#quy-tac">Quy tắc</a>
     </nav>
+    <details class="menu">
+      <summary aria-label="Mở menu">Menu</summary>
+      <nav aria-label="Các mục của trang trên điện thoại">
+        <a href="../index.html">OpcOS Sites</a>
+        <a href="#nang-luc">Năng lực</a>
+        <a href="#template">Template</a>
+        <a href="#video-mau">Video mẫu</a>
+        <a href="#cai-dat">Cài đặt</a>
+        <a href="#lenh">Lệnh</a>
+        <a href="#quy-tac">Quy tắc</a>
+      </nav>
+    </details>
     <a class="btn btn-ghost btn-sm gh" href="https://github.com/OPC-VN/agent-video-studio" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 2.5-.34c.85 0 1.71.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
       <span>GitHub</span>
@@ -456,12 +476,11 @@
         </a>
       </div>
       <ul class="facts reveal" style="--d:240ms">
-        <li><b class="num" data-to="13">13</b> lệnh</li>
-        <li class="m"><b class="num" data-to="32">32</b> skill cho agent</li>
+        <li>một lệnh <b>video-studio</b></li>
+        <li class="m">kèm bộ <b>skill</b> cho agent</li>
         <li><b class="num" data-to="4">4</b> template bản tin</li>
         <li>test chạy trên máy trần</li>
-        <li>phiên bản <b>v0.14.0</b></li>
-        <li>lõi <b>0</b> phụ thuộc Python</li>
+        <li>lõi <b>không</b> cần gói Python ngoài</li>
       </ul>
     </div>
 
@@ -873,7 +892,7 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow"><span class="dot"></span>Bảng lệnh</span>
-      <h2>Toàn bộ lệnh của bản v0.14.0</h2>
+      <h2>Toàn bộ lệnh của video-studio</h2>
       <p>Chính là bảng mà <code>video-studio --help</code> in ra — một cổng trong bộ test giữ cho hai
         bên không trôi khỏi nhau.</p>
     </div>
@@ -976,13 +995,13 @@
         <h3>agent-voice-studio</h3>
         <p>Trạm giọng. Có nó thì <code>narrate</code> lồng được tiếng; <b>thiếu nó thì render câm vẫn
           chạy</b> — chỉ là không lồng tiếng được, và lệnh nói rõ điều đó thay vì nổ giữa chừng.</p>
-        <div class="cmd"><a href="https://ducnguyen.vn/agent-voice-studio/" style="color:var(--accent)">ducnguyen.vn/agent-voice-studio</a></div>
+        <div class="cmd"><a href="../agent-voice-studio/index.html" style="color:var(--accent)">Agent Voice Studio trên OpcOS Sites</a></div>
       </div>
       <div class="card lift reveal" style="--d:70ms">
         <h3>agent-marketing-team</h3>
         <p>Quy trình sản xuất nội dung. Gọi được repo này khi nó có mặt; chưa cài thì pipeline vẫn
           chạy bình thường và <b>nói rõ là đang thiếu năng lực video</b>.</p>
-        <div class="cmd"><a href="https://ducnguyen.vn/agent-marketing-team/" style="color:var(--accent)">ducnguyen.vn/agent-marketing-team</a></div>
+        <div class="cmd"><a href="../agent-marketing-team/index.html" style="color:var(--accent)">Agent Marketing Team trên OpcOS Sites</a></div>
       </div>
       <div class="card lift reveal" style="--d:140ms">
         <h3>Dùng một mình</h3>
@@ -1073,10 +1092,10 @@
         </div>
         <div class="foot-col">
           <b>Cùng họ</b>
-          <a href="https://ducnguyen.vn/" target="_blank" rel="noopener">ducnguyen.vn</a>
-          <a href="https://ducnguyen.vn/agent-voice-studio/" target="_blank" rel="noopener">agent-voice-studio</a>
-          <a href="https://ducnguyen.vn/agent-writing-studio/" target="_blank" rel="noopener">agent-writing-studio</a>
-          <a href="https://ducnguyen.vn/agent-design-studio/" target="_blank" rel="noopener">agent-design-studio</a>
+          <a href="../index.html">OpcOS Sites — danh mục plugin</a>
+          <a href="../agent-voice-studio/index.html">agent-voice-studio</a>
+          <a href="../agent-writing-studio/index.html">agent-writing-studio</a>
+          <a href="../agent-design-studio/index.html">agent-design-studio</a>
         </div>
         <div class="foot-col">
           <b>Mã nguồn</b>
@@ -1089,7 +1108,7 @@
     </div>
     <div class="foot-bottom">
       <span>© 2026 — MIT License · đề nghị ghi công, không ràng buộc.</span>
-      <span>Trang tĩnh: không thu thập dữ liệu, không theo dõi — chỉ tải font từ Google Fonts.</span>
+      <span>Trang tĩnh: không thu thập dữ liệu, không theo dõi — chỉ tải video mẫu từ GitHub Release của repo.</span>
     </div>
   </div>
 </footer>
@@ -1126,6 +1145,12 @@
   requestAnimationFrame(function(){
     document.querySelectorAll('.hero .reveal').forEach(function(e){e.classList.add('in')});
   });
+})();
+
+/* ---- menu điện thoại: chọn một mục thì đóng menu để không che nội dung ---- */
+(function(){
+  var m=document.querySelector('details.menu'); if(!m)return;
+  m.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){m.removeAttribute('open')})});
 })();
 
 /* ---- header dính: viền chỉ xuất hiện khi đã cuộn ---- */

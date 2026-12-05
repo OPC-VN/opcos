@@ -1,7 +1,7 @@
 {
   "kind": "opcos-repo-site",
   "slug": "agent-voice-studio",
-  "sha": "c9a5e6c38921cfdd580df80daebdd5faacdbf32a",
+  "sha": "35ce3ba8b8686db836f71b3644206c85fbd1e7c0",
   "changes": [
     {
       "path": "index.html",

@@ -1,7 +1,7 @@
 {
   "kind": "opcos-repo-site",
   "slug": "agent-data-studio",
-  "sha": "6acd4fee9ba0466736f0ee6dea6c0b13621972c8",
+  "sha": "0dad266feb97b03e2b99ba441c2121bd59c4345c",
   "changes": [
     {
       "path": "about/index.html",

@@ -1,3 +1,4 @@
+// Nguồn: OPC-VN/opcos@5944f56 docs/tools/product-site/content.mjs, chép nguyên văn (SPR-154, RQ-636). Bài mới viết ở đây; khi phát hành toàn bộ hub, chép file này đè content.mjs của OPC-VN/opcos để CI bên đó dựng ra cùng trang.
 // Chỉ dữ liệu được duyệt để phát hành. Bản chờ duyệt nằm ngoài repo.
 export const blogPosts = [
   {
@@ -121,7 +122,7 @@ export const newsIssues = [
     "id": "1V1lzXlZCrQ",
     "title": "⚡ 60 giây | Một người mở lớp, AI trực đến đâu? #Shorts",
     "date": "2026-11-22",
-    "description": "🔥 Hot News 21/11/2026: Một người mở lớp, AI trực đến đâu? Bạn đang dạy mà hộp thư lớp cứ reo. Giao câu nào cho AI? 📺 Bản đầy đủ + các tin nóng khác: https://ducnguyen.vn/news/opc/hot-today/ — 👤 Hot News by Nguyễn Quang Đức — tin OPC News NÓ",
+    "description": "🔥 Hot News 21/11/2026: Một người mở lớp, AI trực đến đâu? Bạn đang dạy mà hộp thư lớp cứ reo. Giao câu nào cho AI? 📺 Bản đầy đủ + các tin nóng khác: https://opc-os.one/news/ — 👤 Hot News by Nguyễn Quang Đức — tin OPC News NÓ",
     "kind": "Short",
     "approved": true,
     "publishedAt": "2026-11-21T09:16:21-08:00",
@@ -134,7 +135,7 @@ export const newsIssues = [
     "id": "0kf7N8KGnqA",
     "title": "⚡ 60 giây | Bảy AI agent dựng quảng cáo, ai giữ ví? #Shorts",
     "date": "2026-11-22",
-    "description": "🔥 Hot News 20/11/2026: Bảy AI agent dựng quảng cáo, ai giữ ví? AI dựng quảng cáo. Bạn có biết đơn nào thực sự về? 📺 Bản đầy đủ + các tin nóng khác: https://ducnguyen.vn/news/opc/hot-today/ — 👤 Hot News by Nguyễn Quang Đức — tin OPC News NÓN",
+    "description": "🔥 Hot News 20/11/2026: Bảy AI agent dựng quảng cáo, ai giữ ví? AI dựng quảng cáo. Bạn có biết đơn nào thực sự về? 📺 Bản đầy đủ + các tin nóng khác: https://opc-os.one/news/ — 👤 Hot News by Nguyễn Quang Đức — tin OPC News NÓN",
     "kind": "Short",
     "approved": true,
     "publishedAt": "2026-11-21T09:05:09-08:00",
@@ -147,7 +148,7 @@ export const newsIssues = [
     "id": "sxBMRLsEf5I",
     "title": "⚡ 60 giây | Biotech một người: Cody Tranbarger điều phối 11 lab tìm thuốc #Shorts",
     "date": "2026-11-21",
-    "description": "🔥 Hot News 19/11/2026: Biotech một người: Cody Tranbarger điều phối 11 lab tìm thuốc Một người toàn thời gian phối hợp 11 phòng lab bên ngoài để nghiên cứu bệnh hiếm. 📺 Bản đầy đủ + các tin nóng khác: https://ducnguyen.vn/news/opc/hot-today",
+    "description": "🔥 Hot News 19/11/2026: Biotech một người: Cody Tranbarger điều phối 11 lab tìm thuốc Một người toàn thời gian phối hợp 11 phòng lab bên ngoài để nghiên cứu bệnh hiếm. 📺 Bản đầy đủ + các tin nóng khác: https://opc-os.one/news/",
     "kind": "Short",
     "approved": true,
     "publishedAt": "2026-11-21T07:47:30-08:00",

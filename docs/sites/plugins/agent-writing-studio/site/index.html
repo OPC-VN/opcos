@@ -10,8 +10,8 @@
 <meta property="og:title" content="agent-writing-studio · xưởng viết bằng AI agent cho chữ tiếng Việt">
 <meta property="og:description" content="5 trục quy trình × 9 hồ sơ thể loại. Viết, phản biện, biên tập và giám định nguồn gốc trong cùng một chuỗi có ghi vết. Mã nguồn mở, MIT.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://opc-vn.github.io/agent-writing-studio/">
-<meta property="og:image" content="https://opc-vn.github.io/agent-writing-studio/media/social-preview.png">
+<meta property="og:url" content="https://opc-os.one/sites/plugins/agent-writing-studio/">
+<meta property="og:image" content="https://opc-os.one/sites/plugins/agent-writing-studio/media/social-preview.png">
 <meta property="og:locale" content="vi_VN">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232f6df6'/%3E%3Cpath d='M8.6 23.4 19.8 8.2l3.9 2.9L12.5 26.3l-4.9 1.1z' fill='%23fff'/%3E%3Ccircle cx='23.6' cy='23.6' r='4.1' fill='%23c0433a'/%3E%3C/svg%3E">
@@ -20,7 +20,7 @@
 
 <style>
   /* ============================================================
-     agent-writing-studio — design system họ ducnguyen.vn (landing family)
+     agent-writing-studio — design system họ opc-os.one (landing family)
      Nền: powerbi-agent / ai-record. Mood riêng của trang: đỏ bút sửa --mark.
      ============================================================ */
   :root{
@@ -172,6 +172,7 @@
     .card.lift:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--border-strong)}
   }
   .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid-2>*,.grid-3>*{min-width:0}
   .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   @media (max-width:900px){.grid-3{grid-template-columns:1fr 1fr}}
   @media (max-width:640px){.grid-2,.grid-3{grid-template-columns:1fr}}
@@ -881,15 +882,16 @@
         </div>
         <div class="foot-col">
           <b>Cùng tác giả</b>
-          <a href="https://ducnguyen.vn/" target="_blank" rel="noopener">ducnguyen.vn</a>
-          <a href="https://ducnguyen.vn/agent-design-studio/" target="_blank" rel="noopener">agent-design-studio</a>
-          <a href="https://ducnguyen.vn/powerbi-agent/" target="_blank" rel="noopener">powerbi-agent</a>
-          <a href="https://ducnguyen.vn/ai-record/" target="_blank" rel="noopener">AI Record</a>
+          <a href="https://opc-os.one/" target="_blank" rel="noopener">opc-os.one</a>
+          <a href="https://opc-os.one/sites/plugins/agent-design-studio/" target="_blank" rel="noopener">agent-design-studio</a>
+          <span>powerbi-agent</span>
+          <span>AI Record</span>
         </div>
         <div class="foot-col">
           <b>Tác giả</b>
           <span>Nguyễn Quang Đức</span>
           <a href="mailto:duc.nguyen@kpim.vn">duc.nguyen@kpim.vn</a>
+          <a href="mailto:ducnguyen.ams@gmail.com">ducnguyen.ams@gmail.com</a>
           <a href="https://github.com/OPC-VN/agent-writing-studio" target="_blank" rel="noopener">GitHub repo</a>
         </div>
       </div>
@@ -1022,7 +1024,7 @@
   Object.keys(map).forEach(function(id){io.observe(document.getElementById(id))});
 })();
 
-/* ---- nền lưới kỹ thuật (chữ ký chung của họ trang ducnguyen.vn) ---- */
+/* ---- nền lưới kỹ thuật (chữ ký chung của họ trang opc-os.one) ---- */
 (function(){
   var c=document.getElementById('netbg'); if(!c||!c.getContext) return;
   var ctx=c.getContext('2d');

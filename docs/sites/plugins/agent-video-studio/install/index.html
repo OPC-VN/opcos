@@ -58,7 +58,7 @@
   .pass{color:var(--ok)} .warn{color:var(--warn)} .fail{color:var(--bad)} .nc{color:var(--muted)}
   .note{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px}
   footer{margin:48px 0 40px;color:var(--muted);font-size:14px}
-  @media (max-width:560px){th:nth-child(3),td:nth-child(3){display:none}}
+  @media (max-width:560px){table{font-size:14px}th,td{padding:8px 6px}}
 </style>
   <link rel="canonical" href="https://opc-os.one/sites/plugins/agent-video-studio/install/">
 </head>
@@ -77,7 +77,7 @@
   <tr><th>Ứng dụng</th><th>Dùng được</th><th>Ghi chú</th></tr>
   <tr><td>Claude Code</td><td>Có</td><td>terminal, IDE, hoặc tab Code của ứng dụng Claude</td></tr>
   <tr><td>Codex</td><td>Có</td><td>CLI hoặc desktop; sandbox chặn cài thì agent đưa lệnh để bạn tự chạy</td></tr>
-  <tr><td>Antigravity</td><td>Có</td><td>chưa có lượt cài nào được ghi lại trên host này</td></tr>
+  <tr><td>Antigravity</td><td>Có</td><td>dán cùng đoạn yêu cầu ở bước 2 vào khung chat của agent</td></tr>
   <tr><td>Claude Desktop</td><td>Không</td><td>tab chat không chạy được lệnh — dùng tab Code</td></tr>
 </table>
 
