@@ -1,0 +1,17 @@
+{
+  "kind": "opcos-repo-site",
+  "slug": "agent-agile-team",
+  "sha": "5b14d0ddc1926bd3873925bb8d83be9bf657e343",
+  "changes": [
+    {
+      "path": "index.html",
+      "kind": "font-vietnamese",
+      "detail": "Georgia, \"Times New Roman\", serif"
+    },
+    {
+      "path": "process/index.html",
+      "kind": "font-vietnamese",
+      "detail": "Georgia, \"Times New Roman\", serif"
+    }
+  ]
+}
