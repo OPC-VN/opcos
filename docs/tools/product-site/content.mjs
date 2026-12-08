@@ -234,31 +234,5 @@ export const newsIssues = [
     "id": "8YvGw1wRSeI",
     "kind": "Short",
     "title": "HyScribe: thử bộ máy mới cho website WordPress cũ #Shorts"
-  },
-  {
-    "date": "2026-12-07",
-    "description": "Ultramock giúp người tự xây sản phẩm đưa đoạn quay màn hình vào cảnh giới thiệu, kết hợp nhiều thiết bị và chỉnh chuyển động trực tiếp trong trình duyệt. OPC News phân tích một cách áp dụng cho video ra mắt ngắn.",
-    "approved": true,
-    "publishedAt": "2026-12-08T07:57:57.061977+00:00",
-    "issueDate": "2026-12-07",
-    "issueTitle": "Ultramock: từ đoạn quay app đến video ra mắt",
-    "summary": "Ultramock giúp người tự xây sản phẩm đưa đoạn quay màn hình vào cảnh giới thiệu, kết hợp nhiều thiết bị và chỉnh chuyển động trực tiếp trong trình duyệt. OPC News phân tích một cách áp dụng cho video ra mắt ngắn. Bạn vừa làm xong ứng dụng. Trên máy đã có một đoạn quay màn hình, nhưng để đăng lên trang giới thiệu thì vẫn thiếu một video ngắn. Hôm nay xem cách Ultramock biến chính đoạn quay đó thành một cảnh demo. Trên Reddit, Josh Millgate kể anh dành tám tháng tự làm công cụ này. Ngày sáu tháng mười hai, anh giới thiệu Ultramock trên Product Hunt. Việc anh muốn giải quyết là giúp người làm sản phẩm tự trình bày ứng dụng ngay trong trình duyệt. Nếu tính năng hay nhất là tìm kiếm, hãy quay từ lúc nhập từ khóa cho tới khi kết quả xuất hiện. Đưa đoạn quay vào công cụ và đặt thẳng hoặc đưa lên màn hình thiết bị. Một thao tác trọn vẹn dễ theo dõi hơn một loạt ảnh rời. Hãy tưởng tượng khách đặt lịch trên điện thoại, còn chủ cửa hàng thấy lịch mới trên máy tính. Đặt hai thiết bị vào cùng khung giúp kể câu chuyện đó. Ultramock hỗ trợ tối đa bốn thiết bị trong một cảnh, mỗi màn hình có thể dùng nội dung riêng. Changelog của Ultramock giới thiệu tùy chọn bàn tay cầm điện thoại ở gói Pro. Người dựng có thể đặt thời điểm chạm hoặc vuốt trên dòng thời gian. Chọn đúng lúc ứng dụng phản hồi để người xem nối được thao tác với kết quả. Khi chọn góc máy, hãy giữ chữ trên màn hình đủ to. Có thể dùng góc nghiêng để mở đầu, rồi đưa camera về gần chính diện ở khoảnh khắc bạn muốn người xem nhìn rõ nút hoặc thông báo. Xuất thử một đoạn ngắn, rồi mở trên điện thoại và tắt tiếng. Nếu vẫn hiểu thao tác đã diễn ra, bạn có một cảnh demo dùng được. Nếu không, kéo dài khoảnh khắc kết quả xuất hiện trước khi thêm hiệu ứng. Một người có thể làm nhanh hơn bằng cách chọn trước một thông điệp và một màn hình chứng minh nó. Khi cảnh đầu đã rõ, hãy dùng lại đoạn quay để làm bản dọc và chọn phần có thao tác quan trọng nhất. Nếu chỉ chọn một thao tác để giới thiệu sản phẩm của mình, bạn sẽ quay đoạn nào? Chia sẻ ở phần bình luận, đăng ký kênh và theo dõi OPC News để xem thêm cách những người tự xây sản phẩm đưa ý tưởng ra thị trường. Nguồn: https://www.ultramock.io/changelog",
-    "issueKey": "opc-news-2026-12-07",
-    "id": "mNPYs2N3Xx4",
-    "kind": "Video",
-    "title": "Ultramock: từ đoạn quay app đến video ra mắt"
-  },
-  {
-    "date": "2026-12-07",
-    "description": "Ultramock giúp người tự xây sản phẩm đưa đoạn quay màn hình vào cảnh giới thiệu, kết hợp nhiều thiết bị và chỉnh chuyển động trực tiếp trong trình duyệt. OPC News phân tích một cách áp dụng cho video ra mắt ngắn.",
-    "approved": true,
-    "publishedAt": "2026-12-08T07:57:57.061977+00:00",
-    "issueDate": "2026-12-07",
-    "issueTitle": "Ultramock: từ đoạn quay app đến video ra mắt",
-    "summary": "Ultramock giúp người tự xây sản phẩm đưa đoạn quay màn hình vào cảnh giới thiệu, kết hợp nhiều thiết bị và chỉnh chuyển động trực tiếp trong trình duyệt. OPC News phân tích một cách áp dụng cho video ra mắt ngắn. Bạn vừa làm xong ứng dụng. Trên máy đã có một đoạn quay màn hình, nhưng để đăng lên trang giới thiệu thì vẫn thiếu một video ngắn. Hôm nay xem cách Ultramock biến chính đoạn quay đó thành một cảnh demo. Trên Reddit, Josh Millgate kể anh dành tám tháng tự làm công cụ này. Ngày sáu tháng mười hai, anh giới thiệu Ultramock trên Product Hunt. Việc anh muốn giải quyết là giúp người làm sản phẩm tự trình bày ứng dụng ngay trong trình duyệt. Nếu tính năng hay nhất là tìm kiếm, hãy quay từ lúc nhập từ khóa cho tới khi kết quả xuất hiện. Đưa đoạn quay vào công cụ và đặt thẳng hoặc đưa lên màn hình thiết bị. Một thao tác trọn vẹn dễ theo dõi hơn một loạt ảnh rời. Hãy tưởng tượng khách đặt lịch trên điện thoại, còn chủ cửa hàng thấy lịch mới trên máy tính. Đặt hai thiết bị vào cùng khung giúp kể câu chuyện đó. Ultramock hỗ trợ tối đa bốn thiết bị trong một cảnh, mỗi màn hình có thể dùng nội dung riêng. Changelog của Ultramock giới thiệu tùy chọn bàn tay cầm điện thoại ở gói Pro. Người dựng có thể đặt thời điểm chạm hoặc vuốt trên dòng thời gian. Chọn đúng lúc ứng dụng phản hồi để người xem nối được thao tác với kết quả. Khi chọn góc máy, hãy giữ chữ trên màn hình đủ to. Có thể dùng góc nghiêng để mở đầu, rồi đưa camera về gần chính diện ở khoảnh khắc bạn muốn người xem nhìn rõ nút hoặc thông báo. Xuất thử một đoạn ngắn, rồi mở trên điện thoại và tắt tiếng. Nếu vẫn hiểu thao tác đã diễn ra, bạn có một cảnh demo dùng được. Nếu không, kéo dài khoảnh khắc kết quả xuất hiện trước khi thêm hiệu ứng. Một người có thể làm nhanh hơn bằng cách chọn trước một thông điệp và một màn hình chứng minh nó. Khi cảnh đầu đã rõ, hãy dùng lại đoạn quay để làm bản dọc và chọn phần có thao tác quan trọng nhất. Nếu chỉ chọn một thao tác để giới thiệu sản phẩm của mình, bạn sẽ quay đoạn nào? Chia sẻ ở phần bình luận, đăng ký kênh và theo dõi OPC News để xem thêm cách những người tự xây sản phẩm đưa ý tưởng ra thị trường. Nguồn: https://www.ultramock.io/changelog",
-    "issueKey": "opc-news-2026-12-07",
-    "id": "t1VuUsKIOTU",
-    "kind": "Short",
-    "title": "Ultramock: từ đoạn quay app đến video ra mắt #Shorts"
   }
 ];
