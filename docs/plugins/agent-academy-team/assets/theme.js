@@ -9,7 +9,7 @@
     var s = document.querySelectorAll('[data-dn-theme-toggle]');
     for (var i = 0; i < s.length; i++) {
       s[i].setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
-      s[i].setAttribute('aria-label', t === 'light' ? 'Chuyển sang giao diện tối' : 'Chuyển sang giao diện sáng');
+      s[i].setAttribute('aria-label', d.lang === 'en' ? (t === 'light' ? 'Switch to dark theme' : 'Switch to light theme') : (t === 'light' ? 'Chuyển sang giao diện tối' : 'Chuyển sang giao diện sáng'));
     }
   }
   /* mặc định TỐI (giao diện gốc của site); trang đặt data-dn-default="system" trên <html> thì theo máy */
