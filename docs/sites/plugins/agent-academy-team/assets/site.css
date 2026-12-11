@@ -468,3 +468,4 @@ html { overscroll-behavior-y: none; scroll-padding-top: 90px; }
 .dn-theme-btn[data-dn-theme-toggle] { visibility: visible; }
 @media (max-width: 670px) { .academy-preview { grid-template-columns: 1fr; } .academy-preview img { height: 275px; } }
 @media (max-width: 420px) { .academy-stats { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+.academy-preview img[src$="powerpoint-render.png"] { object-fit: contain; background: var(--surface-2); }

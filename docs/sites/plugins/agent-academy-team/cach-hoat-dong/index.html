@@ -69,7 +69,7 @@
 <p>Nạp đề bài, tiêu chí và minh chứng vào project-grading. Giảng viên duyệt bản nháp rồi mới xuất hoặc gửi phiếu.</p>
 </article>
 </div>
-<p class="academy-policy"><a class="btn btn-ghost" href="../media/workflow-demo.html">Xem demo ngoại tuyến · khóa hai buổi</a> <a class="btn btn-primary" href="../ho-so/">Xem học liệu đã xuất</a>
+<p class="academy-policy"><a class="btn btn-ghost" href="../media/workflow-demo.html">Bấm thử công cụ kiểm giáo án · 6 ca</a> <a class="btn btn-primary" href="../ho-so/">Xem học liệu đã xuất</a>
 </p>
 </div>
 </section>
@@ -82,19 +82,19 @@
 <div class="code-card academy-code">
 <div class="code-top"><span class="fn">Ví dụ lời giao việc cho agent</span><button class="copy-btn" type="button"><span class="lbl">Sao chép</span></button>
 </div>
-<div class="code-scroll"><pre><code>Dùng course-design để đọc giáo án mẫu của khóa Tổ chức công việc cá nhân. Kiểm xem mục tiêu, hoạt động và minh chứng có khớp không. Trình bản nháp để tôi duyệt trước khi xuất đề cương Word và slide PowerPoint.</code></pre>
+<div class="code-scroll"><pre><code>Dùng course-design để đọc giáo án mẫu Ứng dụng AI Agent với Gemini và Antigravity. Kiểm xem mục tiêu, hoạt động và minh chứng có khớp không. Trình bản nháp để tôi duyệt trước khi xuất đề cương Word và slide PowerPoint.</code></pre>
 </div>
 </div>
 <div class="code-card academy-code">
 <div class="code-top"><span class="fn">Kiểm tra giáo án mẫu</span><button class="copy-btn" type="button"><span class="lbl">Sao chép</span></button>
 </div>
-<div class="code-scroll"><pre><code>python -B scripts/course_materials.py validate tests/course_materials/fixtures/LESSON-PLAN.md</code></pre>
+<div class="code-scroll"><pre><code>python -B scripts/course_materials.py validate docs/media/ai-agent/LESSON-PLAN.md</code></pre>
 </div>
 </div>
 <div class="code-card academy-code">
 <div class="code-top"><span class="fn">Xuất đề cương Word và slide PowerPoint</span><button class="copy-btn" type="button"><span class="lbl">Sao chép</span></button>
 </div>
-<div class="code-scroll"><pre><code>python -B scripts/course_materials.py publish tests/course_materials/fixtures/LESSON-PLAN.md --output-dir ../academy-demo-output --audience learner --types syllabus slides</code></pre>
+<div class="code-scroll"><pre><code>python -B scripts/course_materials.py publish docs/media/ai-agent/LESSON-PLAN.md --output-dir ../academy-demo-output --audience learner --types syllabus slides</code></pre>
 </div>
 </div>
 <p class="academy-policy">Đầu ra mẫu nằm ở thư mục academy-demo-output bên cạnh checkout. Chọn một thư mục đầu ra mới khi chạy lại để tránh trùng tên. Dùng workspace riêng cho khóa thật.</p>
