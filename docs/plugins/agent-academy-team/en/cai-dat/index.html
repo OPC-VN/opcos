@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-dn-default="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="opcos-site-template" content="index/1">
+<title>Install · Agent Academy Team</title>
+<meta name="description" content="Install from the public GitHub repository, choose a host and try a first lesson.">
+<link rel="canonical" href="https://opc-os.one/plugins/agent-academy-team/en/cai-dat/">
+<meta property="og:title" content="Install · Agent Academy Team">
+<meta property="og:description" content="Install from the public GitHub repository, choose a host and try a first lesson.">
+<meta property="og:url" content="https://opc-os.one/plugins/agent-academy-team/en/cai-dat/">
+<meta property="og:image" content="https://opc-os.one/plugins/agent-academy-team/media/academy-hero.png">
+<link rel="alternate" hreflang="vi" href="https://opc-os.one/plugins/agent-academy-team/cai-dat/">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/buttons.css">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<canvas id="netbg" aria-hidden="true"></canvas>
+<header class="site" id="siteHeader">
+<div class="wrap nav">
+<a class="brand" href="../"><img src="../../assets/logo.svg" width="30" height="30" alt="">agent-academy-team</a>
+<nav class="nav-links" id="siteNav" aria-label="Pages"><a href="../tinh-nang/">Features</a><a href="../cach-hoat-dong/">Workflow</a><a href="../cau-truc/">Structure</a><a href="../ho-so/">Sample materials</a><a class="active" aria-current="page" href="../cai-dat/">Install</a><a href="../hoi-dap/">FAQ</a>
+</nav>
+<a class="btn btn-ghost btn-sm gh" href="https://github.com/OPC-VN/agent-academy-team-public">GitHub</a>
+<a class="btn btn-ghost btn-sm academy-locale" href="../../cai-dat/">VI</a>
+<button class="btn btn-ghost btn-sm dn-theme-btn" type="button" data-dn-theme-toggle aria-label="Toggle light and dark theme"></button>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+</div>
+</header>
+<main id="top">
+<section class="page-hero">
+<div class="wrap">
+<p class="crumb"><a href="../">Home</a> / Install</p>
+<h1>Install</h1>
+<p class="lead">Install from the public GitHub repository, choose a host and try a first lesson.</p>
+</div>
+</section>
+<section class="install" id="install">
+<div class="wrap">
+<div class="install-grid">
+<div class="install-copy">
+<h2>Install on your machine</h2>
+<p>Use Git and your chosen agent host. Install Python 3.12 and OfficeCLI if you want to generate materials. The optional classroom runtime uses Rust.</p>
+<h3>Claude Code</h3>
+<p>Run from the checkout parent. Add the pinned checkout as a marketplace, install the plugin and start a new session.</p>
+<h3>Codex</h3>
+<p>Use the same checkout. Start a new session and confirm Agent Academy Team in the plugin catalog.</p>
+<h3>Antigravity</h3>
+<p>See the Antigravity section in GUIDE to use the GitHub checkout with an Antigravity build that can convert Claude plugins. This install path has not been verified end to end for 0.5.0.</p>
+<h3>Use with OpcOS</h3>
+<p>On a managed OpcOS installation with plugin tooling, place the public checkout under plugins/agent-academy-team relative to its root and follow GUIDE. If that path is occupied, choose a separate checkout and use standalone installation.</p>
+<p><a href="https://github.com/OPC-VN/agent-academy-team-public/blob/main/GUIDE.md">Read the full installation guide</a>
+</p>
+</div>
+<div>
+<div class="code-card academy-code">
+<div class="code-top"><span class="fn">Shared step · git clone</span><button class="copy-btn" type="button"><span class="lbl">Copy</span></button>
+</div>
+<div class="code-scroll"><pre><code>git clone --branch v0.5.0 https://github.com/OPC-VN/agent-academy-team-public.git agent-academy-team</code></pre>
+</div>
+</div>
+<div class="code-card academy-code">
+<div class="code-top"><span class="fn">Claude Code</span><button class="copy-btn" type="button"><span class="lbl">Copy</span></button>
+</div>
+<div class="code-scroll"><pre><code>claude plugin marketplace add ./agent-academy-team
+claude plugin install agent-academy-team@agent-academy-team</code></pre>
+</div>
+</div>
+<div class="code-card academy-code">
+<div class="code-top"><span class="fn">Codex</span><button class="copy-btn" type="button"><span class="lbl">Copy</span></button>
+</div>
+<div class="code-scroll"><pre><code>codex plugin marketplace add ./agent-academy-team
+codex plugin add agent-academy-team@agent-academy-team</code></pre>
+</div>
+</div>
+<p class="academy-policy"><a class="btn btn-primary" href="https://github.com/OPC-VN/agent-academy-team-public">Open the public GitHub repository</a>
+</p>
+</div>
+</div>
+</div>
+</section>
+<section id="guide">
+<div class="wrap">
+<div class="sec-head">
+<h2>Verify your installation</h2>
+</div>
+<ol class="academy-list">
+<li>Start a fresh session and verify Agent Academy Team is in the plugin list.</li>
+<li>Keep the course workspace outside the checkout. Use the sample README to map workspace roles.</li>
+<li>From the checkout root, validate the sample lesson and try Office generation if OfficeCLI is installed.</li>
+</ol>
+<div class="code-card academy-code">
+<div class="code-top"><span class="fn">Validate the sample lesson</span><button class="copy-btn" type="button"><span class="lbl">Copy</span></button>
+</div>
+<div class="code-scroll"><pre><code>python -B scripts/course_materials.py validate tests/course_materials/fixtures/LESSON-PLAN.md</code></pre>
+</div>
+</div>
+<p class="academy-policy"><a href="../cach-hoat-dong/">Continue to the workflow and example</a>
+</p>
+</div>
+</section>
+</main>
+<footer id="license">
+<div class="wrap">
+<div class="foot">
+<div><b>Agent Academy Team</b>
+<p class="foot-tag">A training plugin in the OpcOS ecosystem.</p>
+</div>
+<div class="foot-links">
+<div class="foot-col"><b>Resources</b><a href="https://github.com/OPC-VN/agent-academy-team-public">GitHub</a><a href="https://github.com/OPC-VN/agent-academy-team-public/blob/main/GUIDE.md">GUIDE</a><a href="https://github.com/OPC-VN/agent-academy-team-public/releases/tag/v0.5.0">0.5.0 release notes</a>
+</div>
+<div class="foot-col"><b>OpcOS</b><a href="https://opc-os.one/sites/plugins/">OpcOS Plugins</a><a href="https://opc-os.one/plugins/agent-academy-team/">Academy on OpcOS</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom"><span>Agent Academy Team · 0.5.0</span><a href="https://github.com/OPC-VN/agent-academy-team-public/blob/v0.5.0/LICENSE">MIT</a>
+</div>
+</div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

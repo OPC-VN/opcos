@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi" data-dn-default="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="opcos-site-template" content="index/1">
+<title>Cấu trúc · Agent Academy Team</title>
+<meta name="description" content="Cây repo, cấu trúc bên trong mỗi skill và cách bố trí workspace riêng.">
+<link rel="canonical" href="https://opc-os.one/plugins/agent-academy-team/cau-truc/">
+<meta property="og:title" content="Cấu trúc · Agent Academy Team">
+<meta property="og:description" content="Cây repo, cấu trúc bên trong mỗi skill và cách bố trí workspace riêng.">
+<meta property="og:url" content="https://opc-os.one/plugins/agent-academy-team/cau-truc/">
+<meta property="og:image" content="https://opc-os.one/plugins/agent-academy-team/media/academy-hero.png">
+<link rel="alternate" hreflang="en" href="https://opc-os.one/plugins/agent-academy-team/en/cau-truc/">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/buttons.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<canvas id="netbg" aria-hidden="true"></canvas>
+<header class="site" id="siteHeader">
+<div class="wrap nav">
+<a class="brand" href="../"><img src="../assets/logo.svg" width="30" height="30" alt="">agent-academy-team</a>
+<nav class="nav-links" id="siteNav" aria-label="Các trang"><a href="../tinh-nang/">Tính năng</a><a href="../cach-hoat-dong/">Cách hoạt động</a><a class="active" aria-current="page" href="../cau-truc/">Cấu trúc</a><a href="../ho-so/">Học liệu mẫu</a><a href="../cai-dat/">Cài đặt</a><a href="../hoi-dap/">Hỏi đáp</a>
+</nav>
+<a class="btn btn-ghost btn-sm gh" href="https://github.com/OPC-VN/agent-academy-team-public">GitHub</a>
+<a class="btn btn-ghost btn-sm academy-locale" href="../en/cau-truc/">EN</a>
+<button class="btn btn-ghost btn-sm dn-theme-btn" type="button" data-dn-theme-toggle aria-label="Đổi giao diện sáng / tối"></button>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Mở menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+</div>
+</header>
+<main id="top">
+<section class="page-hero">
+<div class="wrap">
+<p class="crumb"><a href="../">Trang chủ</a> / Cấu trúc</p>
+<h1>Cấu trúc</h1>
+<p class="lead">Cây repo, cấu trúc bên trong mỗi skill và cách bố trí workspace riêng.</p>
+</div>
+</section>
+<section >
+<div class="wrap">
+<div class="sec-head">
+<h2>Cây repo theo trách nhiệm</h2>
+</div>
+<div class="grid-3">
+<article class="card">
+<h3>.claude-plugin/</h3>
+<p>Manifest và danh mục plugin Claude Code</p>
+</article>
+<article class="card">
+<h3>.codex-plugin/</h3>
+<p>Manifest tương thích Codex</p>
+</article>
+<article class="card">
+<h3>skills/&lt;skill&gt;/SKILL.md</h3>
+<p>Điểm vào, phạm vi và cách dùng một skill</p>
+</article>
+<article class="card">
+<h3>skills/&lt;skill&gt;/references/</h3>
+<p>Quy trình chi tiết và hướng dẫn theo tình huống</p>
+</article>
+<article class="card">
+<h3>skills/&lt;skill&gt;/assets/</h3>
+<p>Mẫu hoặc tài nguyên đi kèm, nếu skill có</p>
+</article>
+<article class="card">
+<h3>skills/&lt;skill&gt;/scripts/</h3>
+<p>Công cụ thực thi của skill, nếu có</p>
+</article>
+<article class="card">
+<h3>scripts/</h3>
+<p>Công cụ dùng chung cho giáo án, Office, workbook và workspace</p>
+</article>
+<article class="card">
+<h3>classroom/</h3>
+<p>Máy chủ lớp học tùy chọn, chạy riêng</p>
+</article>
+<article class="card">
+<h3>docs/ và tests/</h3>
+<p>Demo, tài liệu trang và bộ kiểm với dữ liệu giả</p>
+</article>
+<article class="card">
+<h3>workspace.station.json</h3>
+<p>Khai báo trạm khi được quản lý bởi OpcOS</p>
+</article>
+<article class="card">
+<h3>README.md · GUIDE.md · ECOSYSTEM.md</h3>
+<p>Điểm vào, hướng dẫn và các plugin phối hợp</p>
+</article>
+</div>
+</div>
+</section>
+<section >
+<div class="wrap">
+<div class="sec-head">
+<h2>Workspace riêng cho nội dung đào tạo</h2>
+<p>Ví dụ dưới đây là cấu trúc gợi ý. README ở gốc workspace ánh xạ vai trò sang thư mục tương đối.</p>
+</div>
+<div class="code-card academy-code">
+<div class="code-top"><span class="fn">Ví dụ workspace</span><button class="copy-btn" type="button"><span class="lbl">Sao chép</span></button>
+</div>
+<div class="code-scroll"><pre><code>workspace/
+  README.md      # ánh xạ vai trò sang thư mục
+  Academy/       # kế hoạch và điều phối
+  Curriculum/    # giáo án và khung chương trình
+  Materials/     # học liệu xuất ra</code></pre>
+</div>
+</div>
+<p class="academy-policy">Với OpcOS, trạm được phân giải từ cấu hình gốc của máy. Có thể chọn gốc khác bằng WS_AGENT_ACADEMY_TEAM. Tệp cài đặt và workspace học viên là hai vị trí riêng. <a href="https://github.com/OPC-VN/agent-academy-team-public/blob/v0.5.0/skills/course-design/assets/WORKSPACE-README.md">Mở README mẫu</a>
+</p>
+</div>
+</section>
+</main>
+<footer id="license">
+<div class="wrap">
+<div class="foot">
+<div><b>Agent Academy Team</b>
+<p class="foot-tag">Một plugin đào tạo trong hệ sinh thái OpcOS.</p>
+</div>
+<div class="foot-links">
+<div class="foot-col"><b>Tài nguyên</b><a href="https://github.com/OPC-VN/agent-academy-team-public">GitHub</a><a href="https://github.com/OPC-VN/agent-academy-team-public/blob/main/GUIDE.vi.md">GUIDE</a><a href="https://github.com/OPC-VN/agent-academy-team-public/releases/tag/v0.5.0">Ghi chú phát hành 0.5.0</a>
+</div>
+<div class="foot-col"><b>OpcOS</b><a href="https://opc-os.one/sites/plugins/">OpcOS Plugins</a><a href="https://opc-os.one/plugins/agent-academy-team/">Academy trên OpcOS</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom"><span>Agent Academy Team · 0.5.0</span><a href="https://github.com/OPC-VN/agent-academy-team-public/blob/v0.5.0/LICENSE">MIT</a>
+</div>
+</div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
