@@ -69,7 +69,7 @@
 <p>Give project-grading a brief, criteria and evidence. The instructor checks the draft before export or sharing.</p>
 </article>
 </div>
-<p class="academy-policy"><a class="btn btn-ghost" href="../../media/workflow-demo.html">Open the offline two-session demo</a> <a class="btn btn-primary" href="../ho-so/">See generated materials</a>
+<p class="academy-policy"><a class="btn btn-ghost" href="../../media/workflow-demo.html">Try the offline lesson validator · six cases</a> <a class="btn btn-primary" href="../ho-so/">See generated materials</a>
 </p>
 </div>
 </section>
@@ -82,19 +82,19 @@
 <div class="code-card academy-code">
 <div class="code-top"><span class="fn">A sample request to the agent</span><button class="copy-btn" type="button"><span class="lbl">Copy</span></button>
 </div>
-<div class="code-scroll"><pre><code>Use course-design to read the personal organization lesson plan. Check that objectives, activities and evidence match. Show me the draft for approval before generating a Word syllabus and PowerPoint slides.</code></pre>
+<div class="code-scroll"><pre><code>Use course-design to read the sample lesson plan for AI Agents with Gemini and Antigravity. Check that objectives, activities and evidence match. Show me the draft for approval before generating a Word syllabus and PowerPoint slides.</code></pre>
 </div>
 </div>
 <div class="code-card academy-code">
 <div class="code-top"><span class="fn">Validate the example lesson plan</span><button class="copy-btn" type="button"><span class="lbl">Copy</span></button>
 </div>
-<div class="code-scroll"><pre><code>python -B scripts/course_materials.py validate tests/course_materials/fixtures/LESSON-PLAN.md</code></pre>
+<div class="code-scroll"><pre><code>python -B scripts/course_materials.py validate docs/media/ai-agent/LESSON-PLAN.md</code></pre>
 </div>
 </div>
 <div class="code-card academy-code">
 <div class="code-top"><span class="fn">Generate a Word syllabus and PowerPoint slides</span><button class="copy-btn" type="button"><span class="lbl">Copy</span></button>
 </div>
-<div class="code-scroll"><pre><code>python -B scripts/course_materials.py publish tests/course_materials/fixtures/LESSON-PLAN.md --output-dir ../academy-demo-output --audience learner --types syllabus slides</code></pre>
+<div class="code-scroll"><pre><code>python -B scripts/course_materials.py publish docs/media/ai-agent/LESSON-PLAN.md --output-dir ../academy-demo-output --audience learner --types syllabus slides</code></pre>
 </div>
 </div>
 <p class="academy-policy">The example writes to academy-demo-output beside the checkout. Choose a different output directory on repeat runs. Use a separate workspace for real courses.</p>
