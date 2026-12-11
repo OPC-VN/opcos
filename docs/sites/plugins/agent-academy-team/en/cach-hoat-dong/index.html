@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-dn-default="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="opcos-site-template" content="index/1">
+<title>Workflow · Agent Academy Team</title>
+<meta name="description" content="From training needs to the lesson plan, materials, practice and evidence-based feedback.">
+<link rel="canonical" href="https://opc-os.one/plugins/agent-academy-team/en/cach-hoat-dong/">
+<meta property="og:title" content="Workflow · Agent Academy Team">
+<meta property="og:description" content="From training needs to the lesson plan, materials, practice and evidence-based feedback.">
+<meta property="og:url" content="https://opc-os.one/plugins/agent-academy-team/en/cach-hoat-dong/">
+<meta property="og:image" content="https://opc-os.one/sites/plugins/agent-academy-team/media/academy-hero.png">
+<link rel="alternate" hreflang="vi" href="https://opc-os.one/plugins/agent-academy-team/cach-hoat-dong/">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script src="../../assets/theme.js"></script>
+<link rel="stylesheet" href="../../assets/buttons.css">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<canvas id="netbg" aria-hidden="true"></canvas>
+<header class="site" id="siteHeader">
+<div class="wrap nav">
+<a class="brand" href="../"><img src="../../assets/logo.svg" width="30" height="30" alt="">agent-academy-team</a>
+<nav class="nav-links" id="siteNav" aria-label="Pages"><a href="../tinh-nang/">Features</a><a class="active" aria-current="page" href="../cach-hoat-dong/">Workflow</a><a href="../cau-truc/">Structure</a><a href="../ho-so/">Sample materials</a><a href="../cai-dat/">Install</a><a href="../hoi-dap/">FAQ</a>
+</nav>
+<a class="btn btn-ghost btn-sm gh" href="https://github.com/OPC-VN/agent-academy-team-public">GitHub</a>
+<a class="btn btn-ghost btn-sm academy-locale" href="../../cach-hoat-dong/">VI</a>
+<button class="btn btn-ghost btn-sm dn-theme-btn" type="button" data-dn-theme-toggle aria-label="Toggle light and dark theme"></button>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+</div>
+</header>
+<main id="top">
+<section class="page-hero">
+<div class="wrap">
+<p class="crumb"><a href="../">Home</a> / Workflow</p>
+<h1>Workflow</h1>
+<p class="lead">From training needs to the lesson plan, materials, practice and evidence-based feedback.</p>
+</div>
+</section>
+<section id="usage">
+<div class="wrap">
+<div class="sec-head">
+<h2>One workflow for a first-time user</h2>
+</div>
+<div class="grid-3">
+<article class="card">
+<h3>Start with a course brief</h3>
+<p>Give the agent the objectives, audience, sessions, time, practice needs and expected outputs. Use a separate workspace.</p>
+</article>
+<article class="card">
+<h3>Approve the lesson plan</h3>
+<p>Use LESSON-PLAN.md to connect objectives, explanations, activities, timing and evidence. The instructor approves it before publication.</p>
+</article>
+<article class="card">
+<h3>Generate editable Office materials</h3>
+<p>Create Word and PowerPoint from the approved plan. Select learner or instructor versions and check the output in Office before sharing.</p>
+</article>
+<article class="card">
+<h3>Run practice and assessment</h3>
+<p>Use the practice guide, tests and rubric aligned with objectives. Keep answer keys and personal records in an appropriate workspace area.</p>
+</article>
+<article class="card">
+<h3>Grade from evidence</h3>
+<p>Give project-grading a brief, criteria and evidence. The instructor checks the draft before export or sharing.</p>
+</article>
+</div>
+<p class="academy-policy"><a class="btn btn-ghost" href="../../media/workflow-demo.html">Open the offline two-session demo</a> <a class="btn btn-primary" href="../ho-so/">See generated materials</a>
+</p>
+</div>
+</section>
+<section >
+<div class="wrap">
+<div class="sec-head">
+<h2>Try with synthetic data</h2>
+<p>Run from the repository root after setup.</p>
+</div>
+<div class="code-card academy-code">
+<div class="code-top"><span class="fn">A sample request to the agent</span><button class="copy-btn" type="button"><span class="lbl">Copy</span></button>
+</div>
+<div class="code-scroll"><pre><code>Use course-design to read the personal organization lesson plan. Check that objectives, activities and evidence match. Show me the draft for approval before generating a Word syllabus and PowerPoint slides.</code></pre>
+</div>
+</div>
+<div class="code-card academy-code">
+<div class="code-top"><span class="fn">Validate the example lesson plan</span><button class="copy-btn" type="button"><span class="lbl">Copy</span></button>
+</div>
+<div class="code-scroll"><pre><code>python -B scripts/course_materials.py validate tests/course_materials/fixtures/LESSON-PLAN.md</code></pre>
+</div>
+</div>
+<div class="code-card academy-code">
+<div class="code-top"><span class="fn">Generate a Word syllabus and PowerPoint slides</span><button class="copy-btn" type="button"><span class="lbl">Copy</span></button>
+</div>
+<div class="code-scroll"><pre><code>python -B scripts/course_materials.py publish tests/course_materials/fixtures/LESSON-PLAN.md --output-dir ../academy-demo-output --audience learner --types syllabus slides</code></pre>
+</div>
+</div>
+<p class="academy-policy">The example writes to academy-demo-output beside the checkout. Choose a different output directory on repeat runs. Use a separate workspace for real courses.</p>
+</div>
+</section>
+</main>
+<footer id="license">
+<div class="wrap">
+<div class="foot">
+<div><b>Agent Academy Team</b>
+<p class="foot-tag">A training plugin in the OpcOS ecosystem.</p>
+</div>
+<div class="foot-links">
+<div class="foot-col"><b>Resources</b><a href="https://github.com/OPC-VN/agent-academy-team-public">GitHub</a><a href="https://github.com/OPC-VN/agent-academy-team-public/blob/main/GUIDE.md">GUIDE</a><a href="https://github.com/OPC-VN/agent-academy-team-public/releases/tag/v0.5.0">0.5.0 release notes</a>
+</div>
+<div class="foot-col"><b>OpcOS</b><a href="https://opc-os.one/sites/plugins/">OpcOS Plugins</a><a href="https://opc-os.one/plugins/agent-academy-team/">Academy on OpcOS</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom"><span>Agent Academy Team · 0.5.0</span><a href="https://github.com/OPC-VN/agent-academy-team-public/blob/v0.5.0/LICENSE">MIT</a>
+</div>
+</div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

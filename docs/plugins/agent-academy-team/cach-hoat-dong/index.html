@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi" data-dn-default="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="opcos-site-template" content="index/1">
+<title>Cách hoạt động · Agent Academy Team</title>
+<meta name="description" content="Từ nhu cầu đào tạo đến giáo án, học liệu, thực hành và nhận xét theo minh chứng.">
+<link rel="canonical" href="https://opc-os.one/plugins/agent-academy-team/cach-hoat-dong/">
+<meta property="og:title" content="Cách hoạt động · Agent Academy Team">
+<meta property="og:description" content="Từ nhu cầu đào tạo đến giáo án, học liệu, thực hành và nhận xét theo minh chứng.">
+<meta property="og:url" content="https://opc-os.one/plugins/agent-academy-team/cach-hoat-dong/">
+<meta property="og:image" content="https://opc-os.one/plugins/agent-academy-team/media/academy-hero.png">
+<link rel="alternate" hreflang="en" href="https://opc-os.one/plugins/agent-academy-team/en/cach-hoat-dong/">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/buttons.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<canvas id="netbg" aria-hidden="true"></canvas>
+<header class="site" id="siteHeader">
+<div class="wrap nav">
+<a class="brand" href="../"><img src="../assets/logo.svg" width="30" height="30" alt="">agent-academy-team</a>
+<nav class="nav-links" id="siteNav" aria-label="Các trang"><a href="../tinh-nang/">Tính năng</a><a class="active" aria-current="page" href="../cach-hoat-dong/">Cách hoạt động</a><a href="../cau-truc/">Cấu trúc</a><a href="../ho-so/">Học liệu mẫu</a><a href="../cai-dat/">Cài đặt</a><a href="../hoi-dap/">Hỏi đáp</a>
+</nav>
+<a class="btn btn-ghost btn-sm gh" href="https://github.com/OPC-VN/agent-academy-team-public">GitHub</a>
+<a class="btn btn-ghost btn-sm academy-locale" href="../en/cach-hoat-dong/">EN</a>
+<button class="btn btn-ghost btn-sm dn-theme-btn" type="button" data-dn-theme-toggle aria-label="Đổi giao diện sáng / tối"></button>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Mở menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+</div>
+</header>
+<main id="top">
+<section class="page-hero">
+<div class="wrap">
+<p class="crumb"><a href="../">Trang chủ</a> / Cách hoạt động</p>
+<h1>Cách hoạt động</h1>
+<p class="lead">Từ nhu cầu đào tạo đến giáo án, học liệu, thực hành và nhận xét theo minh chứng.</p>
+</div>
+</section>
+<section id="usage">
+<div class="wrap">
+<div class="sec-head">
+<h2>Một quy trình cho người dùng mới</h2>
+</div>
+<div class="grid-3">
+<article class="card">
+<h3>Bắt đầu từ một khóa học</h3>
+<p>Cho agent biết mục tiêu, đối tượng, số buổi, thời lượng, yêu cầu thực hành và đầu ra. Dùng workspace riêng cho khóa.</p>
+</article>
+<article class="card">
+<h3>Duyệt giáo án nguồn</h3>
+<p>Dùng LESSON-PLAN.md để nối mục tiêu, giảng giải, hoạt động, thời gian và minh chứng. Giảng viên duyệt trước khi xuất.</p>
+</article>
+<article class="card">
+<h3>Xuất học liệu Office</h3>
+<p>Từ giáo án đã duyệt, tạo Word và PowerPoint. Chọn bản học viên hoặc giảng viên. Rà nội dung và hình thức trong Office trước khi phát.</p>
+</article>
+<article class="card">
+<h3>Tổ chức thực hành và kiểm tra</h3>
+<p>Dùng tài liệu thực hành, đề kiểm tra và rubric gắn với mục tiêu. Giữ tệp đáp án và hồ sơ cá nhân trong khu vực phù hợp.</p>
+</article>
+<article class="card">
+<h3>Chấm theo minh chứng</h3>
+<p>Nạp đề bài, tiêu chí và minh chứng vào project-grading. Giảng viên duyệt bản nháp rồi mới xuất hoặc gửi phiếu.</p>
+</article>
+</div>
+<p class="academy-policy"><a class="btn btn-ghost" href="../media/workflow-demo.html">Xem demo ngoại tuyến · khóa hai buổi</a> <a class="btn btn-primary" href="../ho-so/">Xem học liệu đã xuất</a>
+</p>
+</div>
+</section>
+<section >
+<div class="wrap">
+<div class="sec-head">
+<h2>Thử bằng dữ liệu mẫu</h2>
+<p>Chạy lệnh từ gốc repo sau khi hoàn tất phần cài đặt.</p>
+</div>
+<div class="code-card academy-code">
+<div class="code-top"><span class="fn">Ví dụ lời giao việc cho agent</span><button class="copy-btn" type="button"><span class="lbl">Sao chép</span></button>
+</div>
+<div class="code-scroll"><pre><code>Dùng course-design để đọc giáo án mẫu của khóa Tổ chức công việc cá nhân. Kiểm xem mục tiêu, hoạt động và minh chứng có khớp không. Trình bản nháp để tôi duyệt trước khi xuất đề cương Word và slide PowerPoint.</code></pre>
+</div>
+</div>
+<div class="code-card academy-code">
+<div class="code-top"><span class="fn">Kiểm tra giáo án mẫu</span><button class="copy-btn" type="button"><span class="lbl">Sao chép</span></button>
+</div>
+<div class="code-scroll"><pre><code>python -B scripts/course_materials.py validate tests/course_materials/fixtures/LESSON-PLAN.md</code></pre>
+</div>
+</div>
+<div class="code-card academy-code">
+<div class="code-top"><span class="fn">Xuất đề cương Word và slide PowerPoint</span><button class="copy-btn" type="button"><span class="lbl">Sao chép</span></button>
+</div>
+<div class="code-scroll"><pre><code>python -B scripts/course_materials.py publish tests/course_materials/fixtures/LESSON-PLAN.md --output-dir ../academy-demo-output --audience learner --types syllabus slides</code></pre>
+</div>
+</div>
+<p class="academy-policy">Đầu ra mẫu nằm ở thư mục academy-demo-output bên cạnh checkout. Chọn một thư mục đầu ra mới khi chạy lại để tránh trùng tên. Dùng workspace riêng cho khóa thật.</p>
+</div>
+</section>
+</main>
+<footer id="license">
+<div class="wrap">
+<div class="foot">
+<div><b>Agent Academy Team</b>
+<p class="foot-tag">Một plugin đào tạo trong hệ sinh thái OpcOS.</p>
+</div>
+<div class="foot-links">
+<div class="foot-col"><b>Tài nguyên</b><a href="https://github.com/OPC-VN/agent-academy-team-public">GitHub</a><a href="https://github.com/OPC-VN/agent-academy-team-public/blob/main/GUIDE.vi.md">GUIDE</a><a href="https://github.com/OPC-VN/agent-academy-team-public/releases/tag/v0.5.0">Ghi chú phát hành 0.5.0</a>
+</div>
+<div class="foot-col"><b>OpcOS</b><a href="https://opc-os.one/sites/plugins/">OpcOS Plugins</a><a href="https://opc-os.one/plugins/agent-academy-team/">Academy trên OpcOS</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom"><span>Agent Academy Team · 0.5.0</span><a href="https://github.com/OPC-VN/agent-academy-team-public/blob/v0.5.0/LICENSE">MIT</a>
+</div>
+</div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

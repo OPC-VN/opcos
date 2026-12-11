@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi" data-dn-default="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="opcos-site-template" content="index/1">
+<title>Hỏi đáp · Agent Academy Team</title>
+<meta name="description" content="Tệp nào là nguồn chính, hỗ trợ theo nền tảng và cách xử lý lỗi thường gặp.">
+<link rel="canonical" href="https://opc-os.one/plugins/agent-academy-team/hoi-dap/">
+<meta property="og:title" content="Hỏi đáp · Agent Academy Team">
+<meta property="og:description" content="Tệp nào là nguồn chính, hỗ trợ theo nền tảng và cách xử lý lỗi thường gặp.">
+<meta property="og:url" content="https://opc-os.one/plugins/agent-academy-team/hoi-dap/">
+<meta property="og:image" content="https://opc-os.one/sites/plugins/agent-academy-team/media/academy-hero.png">
+<link rel="alternate" hreflang="en" href="https://opc-os.one/plugins/agent-academy-team/en/hoi-dap/">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/buttons.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<canvas id="netbg" aria-hidden="true"></canvas>
+<header class="site" id="siteHeader">
+<div class="wrap nav">
+<a class="brand" href="../"><img src="../assets/logo.svg" width="30" height="30" alt="">agent-academy-team</a>
+<nav class="nav-links" id="siteNav" aria-label="Các trang"><a href="../tinh-nang/">Tính năng</a><a href="../cach-hoat-dong/">Cách hoạt động</a><a href="../cau-truc/">Cấu trúc</a><a href="../ho-so/">Học liệu mẫu</a><a href="../cai-dat/">Cài đặt</a><a class="active" aria-current="page" href="../hoi-dap/">Hỏi đáp</a>
+</nav>
+<a class="btn btn-ghost btn-sm gh" href="https://github.com/OPC-VN/agent-academy-team-public">GitHub</a>
+<a class="btn btn-ghost btn-sm academy-locale" href="../en/hoi-dap/">EN</a>
+<button class="btn btn-ghost btn-sm dn-theme-btn" type="button" data-dn-theme-toggle aria-label="Đổi giao diện sáng / tối"></button>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Mở menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+</div>
+</header>
+<main id="top">
+<section class="page-hero">
+<div class="wrap">
+<p class="crumb"><a href="../">Trang chủ</a> / Hỏi đáp</p>
+<h1>Hỏi đáp</h1>
+<p class="lead">Tệp nào là nguồn chính, hỗ trợ theo nền tảng và cách xử lý lỗi thường gặp.</p>
+</div>
+</section>
+<section >
+<div class="wrap">
+<div class="faq">
+<details><summary>Có cần đăng nhập GitHub để xem và clone không?</summary>
+<p>Kho phát hành công khai cho phép xem và clone không cần tài khoản. Nền tảng agent có thể có yêu cầu tài khoản riêng.</p>
+</details>
+<details><summary>Tệp nguồn chính của một khóa là gì?</summary>
+<p>Dùng LESSON-PLAN.md để định nghĩa mục tiêu, buổi học, hoạt động và minh chứng. Đề cương, bài đọc và hướng dẫn thực hành dùng Word. Slide dùng PowerPoint.</p>
+</details>
+<details><summary>Cần cài gì để xuất học liệu?</summary>
+<p>Cần Python và OfficeCLI. Cài phụ thuộc theo requirements-authoring.txt cho các công cụ cần thư viện. Dùng ứng dụng Office để kiểm nội dung trước khi chia sẻ.</p>
+</details>
+<details><summary>Có thể dùng mẫu Word của tôi không?</summary>
+<p>Có thể ánh xạ biểu mẫu theo loại học liệu. Nếu chưa có biểu mẫu cho loại đó, dùng tài liệu Word mặc định và xem hướng dẫn ánh xạ trong course-design.</p>
+</details>
+<details><summary>Có tự động gửi điểm cuối không?</summary>
+<p>Giảng viên phải kiểm và xác nhận bản nháp. Giữ hồ sơ và bài nộp ngoài repo hoặc cache plugin.</p>
+</details>
+<details><summary>Có nhập thẳng lên LMS không?</summary>
+<p>Academy có luồng kiểm workbook và xuất CSV câu hỏi. Giảng viên ánh xạ trường theo LMS của mình.</p>
+</details>
+<details><summary>Giới hạn theo nền tảng là gì?</summary>
+<p>Luồng Office đã được thử trên Windows. Hướng dẫn tách cài plugin, xuất Office và máy chủ lớp học để bạn kiểm từng phần ở môi trường sử dụng.</p>
+</details>
+<details><summary>Không thấy skill sau khi cài thì làm gì?</summary>
+<p>Kiểm đúng tag, đúng nguồn plugin và mở phiên mới. Xác minh đường tới checkout hoặc marketplace, rồi thử bài học mẫu trong GUIDE.</p>
+</details>
+</div>
+</div>
+</section>
+</main>
+<footer id="license">
+<div class="wrap">
+<div class="foot">
+<div><b>Agent Academy Team</b>
+<p class="foot-tag">Một plugin đào tạo trong hệ sinh thái OpcOS.</p>
+</div>
+<div class="foot-links">
+<div class="foot-col"><b>Tài nguyên</b><a href="https://github.com/OPC-VN/agent-academy-team-public">GitHub</a><a href="https://github.com/OPC-VN/agent-academy-team-public/blob/main/GUIDE.vi.md">GUIDE</a><a href="https://github.com/OPC-VN/agent-academy-team-public/releases/tag/v0.5.0">Ghi chú phát hành 0.5.0</a>
+</div>
+<div class="foot-col"><b>OpcOS</b><a href="https://opc-os.one/sites/plugins/">OpcOS Plugins</a><a href="https://opc-os.one/plugins/agent-academy-team/">Academy trên OpcOS</a>
+</div>
+</div>
+</div>
+<div class="foot-bottom"><span>Agent Academy Team · 0.5.0</span><a href="https://github.com/OPC-VN/agent-academy-team-public/blob/v0.5.0/LICENSE">MIT</a>
+</div>
+</div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
