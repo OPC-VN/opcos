@@ -1,0 +1,12 @@
+{
+  "generator": "opcos-site-kit/build-docs",
+  "version": 1,
+  "docs": [
+    {
+      "src": "FEATURES.md",
+      "out": "docs/FEATURES/index.html",
+      "title": "Tính năng — agent-investing-team",
+      "sha256": "3647e21725aa61cd5106bda04f1cf1680dd4b24d230642a93a18a62a330a08cb"
+    }
+  ]
+}

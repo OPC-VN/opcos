@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tính năng — agent-investing-team · Docs · Agent Investing Team</title>
+<meta name="description" content="Tài liệu FEATURES.md của Agent Investing Team.">
+<link rel="canonical" href="https://opc-os.one/plugins/agent-investing-team/docs/FEATURES/">
+<link rel="icon" href="../../assets/logo.svg">
+<link rel="stylesheet" href="../../assets/ds/site.css?v=1.1.0">
+
+</head>
+<body>
+<canvas id="netbg" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+<header class="site" id="siteHeader">
+  <div class="wrap nav">
+    <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="">Agent Investing Team</a>
+    <nav class="nav-links" aria-label="Điều hướng chính">
+      <a href="../../index.html">Trang chủ</a>
+      <a href="../../install/index.html">Cài đặt</a>
+      <a href="../../guide/index.html">Cách dùng</a>
+      <a href="../../flow/index.html">Luồng &amp; quy trình</a>
+      <a href="../../principles/index.html">Nguyên tắc</a>
+      <a href="../../docs/index.html" class="active" aria-current="page">Docs</a>
+    </nav>
+    <button class="theme-btn" type="button" data-ds-theme-toggle aria-label="Giao diện"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </div>
+</header>
+<main id="main">
+<div class="wrap"><div class="doc-layout">
+  <nav class="doc-toc" aria-label="Tài liệu">
+    <b>Tài liệu</b>
+    <ul>
+      <li><a href="../../docs/FEATURES/index.html" aria-current="page">Tính năng — agent-investing-team</a></li>
+    </ul>
+  </nav>
+  <article class="prose">
+    <div class="doc-meta"><a href="../../docs/index.html">Docs</a> / <code>FEATURES.md</code></div>
+<h1>Tính năng — agent-investing-team</h1>
+<p>Nguyên mẫu CLI Python nghiên cứu quỹ trên <strong>snapshot giá tổng hợp</strong>. Đọc một file JSON, chạy quy tắc minh hoạ xác định, ghi báo cáo và manifest băm vào thư mục làm việc ngoài repo. Không mạng, không dữ liệu live.</p>
+<blockquote><p>Không phải tư vấn đầu tư. Không có lệnh giao dịch. Kết quả kiểm thử phần mềm không chứng minh hiệu quả đầu tư hay độ chính xác dự báo.</p></blockquote>
+<h2>1. Kiểm snapshot</h2>
+<table><thead><tr><th>Kiểm</th><th>Hành vi</th></tr></thead><tbody><tr><td>Kích thước</td><td>JSON ≤ 1 MiB, sâu ≤ 12 cấp, ≤ 1.000 nến</td></tr><tr><td>Nguồn</td><td>bắt buộc nguồn <code>synthetic</code>; tối thiểu hai nến đã đóng</td></tr><tr><td>Thời gian</td><td>UTC; <code>open_time &lt; close_time &lt;= available_at &lt;= as_of</code>; khoảng mỗi nến bằng <code>interval_seconds</code>; nến không chồng nhau (cho phép khoảng trống)</td></tr><tr><td>Độ tươi</td><td>nến cuối không quá <code>max_age_seconds</code> do input khai báo</td></tr><tr><td>Số</td><td>hữu hạn, ≤ 12 chữ số có nghĩa, ≤ 6 chữ số thập phân, trị tuyệt đối ≤ 1.000.000.000</td></tr><tr><td>File</td><td>chỉ file local thường; từ chối ổ mạng, UNC, reparse point, file cloud chưa tải</td></tr></tbody></table>
+<h2>2. Quy tắc minh hoạ</h2>
+<ul><li>Lợi suất giữa hai nến cuối, đơn vị <code>fraction</code>.</li><li>Biến động vượt <strong>5%</strong> so với giá đóng trước → <code>risk_status: BREACH</code>, ngược lại <code>WITHIN_DEMO_THRESHOLD</code>. So sánh chính xác trước khi làm tròn hiển thị.</li><li>Volume bằng 0 ở một trong hai nến → cảnh báo <code>ZERO_VOLUME</code>.</li><li>Luôn: <code>mandate_status: REVIEW_REQUIRED</code>, <code>portfolio_compliance: UNKNOWN</code>, <code>rule_based: true</code>, <code>is_synthetic: true</code>.</li></ul>
+<p>Ngưỡng 5% là ví dụ kỹ thuật, không phải ngưỡng đầu tư.</p>
+<h2>3. Dự báo</h2>
+<p>Hợp đồng <code>ForecastRequest</code> / <code>ForecastResult</code> có sẵn, <code>--horizon</code> 1–512 (mặc định 1). Chưa cấu hình adapter nên forecast luôn <code>{&quot;status&quot;: &quot;unavailable&quot;}</code> — không bịa dự báo.</p>
+<h2>4. Đầu ra</h2>
+<table><thead><tr><th>File</th><th>Nội dung</th></tr></thead><tbody><tr><td><code>&lt;run&gt;/report.json</code></td><td>phân tích, nguồn, đơn vị giá và tiền tệ, forecast, danh sách giới hạn</td></tr><tr><td><code>&lt;run&gt;/manifest.json</code></td><td>SHA-256 của chính bytes input và report</td></tr></tbody></table>
+<p>Cùng input + tham số, tên run mới → cùng nội dung. Đích đã tồn tại bị từ chối, không ghi đè.</p>
+<h2>5. Thư mục làm việc</h2>
+<p>Phải là thư mục local đã có, <strong>ngoài repo</strong>, không reparse/cloud placeholder; chỉ nhận ổ Windows ánh xạ tới <code>\Device\HarddiskVolume&lt;n&gt;</code> (từ chối SUBST, ổ chuyển hướng). Tên run chỉ ASCII chữ, số, <code>-</code>, <code>_</code>; không dùng tên thiết bị Windows.</p>
+<h2>6. Mã lỗi và mã thoát</h2>
+<p>Mã lỗi ngắn, không lặp lại dữ liệu hay đường dẫn. Ví dụ hay gặp: <code>path</code> (file đầu vào không phải file local thường, ví dụ nằm trên OneDrive hay ổ mạng), <code>json</code>, <code>schema</code>, <code>ohlcv</code>, <code>stale</code>, <code>temporal</code>, <code>text</code>, <code>workspace</code>, <code>platform</code>, <code>write</code>. Danh sách đủ nằm trong <code>fund_research/cli.py</code>.</p>
+<table><thead><tr><th>Mã thoát</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td>0</td><td>thành công</td></tr><tr><td>2</td><td>input, workspace hoặc nền tảng không hợp lệ</td></tr><tr><td>3</td><td>không xuất được</td></tr></tbody></table>
+<h2>7. Dạng phân phối</h2>
+<p>CLI Python ≥ 3.12, chỉ thư viện chuẩn; xuất kết quả <strong>chỉ trên Windows</strong>. <strong>Không</strong> có skill hay manifest plugin. Chạy từ checkout: xem <a href="../../install/index.html">README</a>.</p>
+<h2>Ngoài phạm vi hiện tại</h2>
+<p>Dữ liệu thị trường thật, chạy model dự báo, nhiều tài sản, danh mục, backtest, kết nối sàn hay môi giới.</p>
+  </article>
+</div></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="../../index.html"><img src="../../assets/logo.svg" alt="" width="26" height="26">Agent Investing Team</a>
+        <p class="foot-tag">Nghiên cứu quỹ ngoại tuyến trên dữ liệu giá tổng hợp, ra báo cáo kiểm lại được.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <b>Sản phẩm</b>
+          <a href="../../index.html">Trang chủ</a>
+          <a href="../../install/index.html">Cài đặt</a>
+          <a href="../../guide/index.html">Cách dùng</a>
+          <a href="../../flow/index.html">Luồng &amp; quy trình</a>
+          <a href="../../principles/index.html">Nguyên tắc</a>
+          <a href="../../docs/index.html">Docs</a>
+        </div>
+        <div class="foot-col">
+          <b>Tài nguyên</b>
+          <a href="https://ducnguyen.vn" target="_blank" rel="noopener">Tác giả · ducnguyen.vn</a>
+          <a href="https://github.com/shiyu-coder/Kronos" target="_blank" rel="noopener">Kronos (nguồn ý tưởng, MIT)</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Nguyễn Quang Đức · UNLICENSED</span>
+      <span class="lic">Dự án riêng · không phải tư vấn đầu tư</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/ds/site.js?v=1.1.0"></script>
+</body>
+</html>
