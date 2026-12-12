@@ -94,12 +94,13 @@ codex plugin add agent-academy-team@agent-academy-team</code></pre>
 <ol class="academy-list">
 <li>Start a fresh session and verify Agent Academy Team is in the plugin list.</li>
 <li>Keep the course workspace outside the checkout. Use the sample README to map workspace roles.</li>
-<li>From the checkout root, validate the sample lesson and try Office generation if OfficeCLI is installed.</li>
+<li>From the checkout root, download the Gemini and Antigravity sample lesson plan as Markdown and validate it using the commands below. <a href="https://raw.githubusercontent.com/OPC-VN/agent-academy-team-public/53fa5f0845e21bfdb819627960992e04b0c04e3e/docs/media/ai-agent/LESSON-PLAN.md">Open the sample lesson on GitHub</a>.</li>
 </ol>
 <div class="code-card academy-code">
-<div class="code-top"><span class="fn">Validate the sample lesson</span><button class="copy-btn" type="button"><span class="lbl">Copy</span></button>
+<div class="code-top"><span class="fn">Download and validate the sample lesson</span><button class="copy-btn" type="button"><span class="lbl">Copy</span></button>
 </div>
-<div class="code-scroll"><pre><code>python -B scripts/course_materials.py validate docs/media/ai-agent/LESSON-PLAN.md</code></pre>
+<div class="code-scroll"><pre><code>python -c "from urllib.request import urlretrieve; urlretrieve('https://raw.githubusercontent.com/OPC-VN/agent-academy-team-public/53fa5f0845e21bfdb819627960992e04b0c04e3e/docs/media/ai-agent/LESSON-PLAN.md', 'ACADEMY-AIAG-LESSON-PLAN.md')"
+python -B scripts/course_materials.py validate ACADEMY-AIAG-LESSON-PLAN.md</code></pre>
 </div>
 </div>
 <p class="academy-policy"><a href="../cach-hoat-dong/">Continue to the workflow and example</a>
